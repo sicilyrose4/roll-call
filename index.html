@@ -547,7 +547,7 @@ function vHome() {
   const sorted = board.slice().sort(ui.tab === 0 ? (a, b) => b.first - a.first || b.streak - a.streak : ui.tab === 1 ? (a, b) => b.streak - a.streak || b.first - a.first : (a, b) => a.snz - b.snz || b.ups - a.ups);
   return `<div class="scr" style="gap:28px">
     <div class="teamhdr">
-      <button class="row" data-act="teams" style="gap:10px;min-width:0;flex:1">${teamBadge(team)}<b style="font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(team.name)}</b>${ic('down', 14, INK, 2.6)}${lead ? '<span class="chip" style="color:var(--acc);height:20px;font-size:9px">LEADER</span>' : ''}</button>
+      <button class="row" data-act="teams" style="gap:10px;min-width:0;flex:1">${teamBadge(team)}<b style="font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(team.name)}</b>${lead ? '<span class="chip" style="color:var(--acc);height:20px;font-size:9px">LEADER</span>' : ''}</button>
       ${meAv()}
     </div>
     ${snz ? `<div class="banner">${ic('moon', 18, AMBER, 2.2)}<span style="flex:1">Snoozing. Rings again ${countdown(snz.r.until - Date.now())}</span></div>` : ''}
