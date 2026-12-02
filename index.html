@@ -7,6 +7,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#161616">
 <title>Roll Call</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">
 <style>
@@ -222,9 +224,9 @@ const S = Object.assign({
   badges: {}, sound: 0, notif: false
 }, saved);
 function save() { ls.set(STORE, JSON.stringify(S)); }
-const ui = { screen: S.onboarded ? 'home' : 'title', hist: [], sheet: null, toast: '', toastT: 0, last: '', intent: null, editProfile: false,
+const ui = { screen: 'home', hist: [], sheet: null, toast: '', toastT: 0, last: '', intent: null, editProfile: false,
   form: {}, code: JOIN, codeErr: '', looking: false, alarmId: null, draft: null, ctx: null, power: 0, holding: false, poked: {}, allSeen: {}, tab: 0, carIdx: 0, expand: false, motionOk: false, typing: false };
-if (JOIN && S.onboarded) { ui.screen = 'join'; }
+if (JOIN && !S.teams.find(m => m.code === JOIN)) { ui.screen = 'join'; }
 
 /* ================= Sync ================= */
 const R = { teams: {}, members: {}, tests: {} };
@@ -421,7 +423,7 @@ function notify(title, body) { if (!S.notif || !('Notification' in window) || No
 
 /* ================= Navigation ================= */
 function go(screen, opts = {}) { if (!opts.replace && ui.screen !== screen) ui.hist.push(ui.screen); ui.screen = screen; ui.sheet = null; window.scrollTo(0, 0); render(true); }
-function back() { ui.screen = ui.hist.pop() || (S.onboarded ? 'home' : 'title'); ui.sheet = null; ui.codeErr = ''; window.scrollTo(0, 0); render(true); }
+function back() { ui.screen = ui.hist.pop() || 'home'; ui.sheet = null; ui.codeErr = ''; window.scrollTo(0, 0); render(true); }
 function home() { ui.hist = []; ui.screen = 'home'; ui.sheet = null; window.scrollTo(0, 0); render(true); }
 function toast(t) { ui.toast = t; ui.toastT = Date.now(); render(true); }
 
@@ -435,20 +437,9 @@ const swatches = (act, list, cur) => `<div class="sw-row">${list.map((c, i) => `
 const teamBadge = (t, size = 34) => { const c = acc(t); return `<span class="badge" style="width:${size}px;height:${size}px;background:${c};color:${inkOn(c)};font-size:${Math.round(size * .45)}px">${esc((clean(t && t.name, 30) || 'T')[0].toUpperCase())}</span>`; };
 const meAv = (size = 34) => { const c = MEC[S.color] || GREEN; return `<button class="av" data-act="profile" aria-label="Profile" style="width:${size}px;height:${size}px;font-size:${Math.round(size * .4)}px;color:${c}">${esc(initials(S.name || 'Y'))}</button>`; };
 
-/* ================= Screens: onboarding ================= */
-function vTitle() {
-  return `<div class="scr center" style="gap:16px">
-    <div class="grow"></div>
-    <div style="position:relative;width:230px;height:230px;display:flex;align-items:center;justify-content:center">${burst(230, 78, 56, i => i < 26 ? GREEN : i < 33 ? AMBER : '#3a3a3a', 2.4, 3.2)}${led('6:00', 6.4)}</div>
-    <div style="height:14px"></div>
-    <h1 class="caps" style="font-size:36px">ROLL CALL</h1>
-    <p class="lede" style="font-size:16px">Show up together.</p>
-    <div class="grow"></div>
-    <button class="btn white" data-act="startCreate">Create a team</button>
-    <button class="btn outline" data-act="startJoin">Join with a code</button>
-    <p class="small" style="margin:0">For teams, study groups, clubs and friends.</p>
-  </div>`;
-}
+/* ================= Screens: create, join ================= */
+const nameField = () => S.name ? '' : `<span class="lab">YOUR NAME</span><input class="input" data-in="myname" value="${esc(ui.form.myname || '')}" placeholder="What your team calls you" maxlength="24" autocapitalize="words" autocomplete="given-name" enterkeyhint="done">`;
+const nameOk = () => !!(S.name || clean(ui.form.myname, 24));
 function vSetup() {
   const f = ui.form, name = f.name ?? S.name, col = f.color ?? S.color, c = MEC[col] || GREEN;
   return `<div class="scr">
@@ -468,40 +459,54 @@ function vSetup() {
   </div>`;
 }
 function vCreate() {
-  const f = ui.form, nm = f.tname ?? '', col = f.tcolor ?? 0, onb = !S.onboarded;
+  const f = ui.form, nm = f.tname ?? '', col = f.tcolor ?? 0;
   return `<div class="scr">
-    ${onb ? stepHdr('STEP 2 OF 2') : hdr('New team')}
+    ${hdr('New team')}
     <div class="col"><h1 class="h1">Name your team</h1><p class="lede">You’ll be the leader. You set the alarms and invite people.</p></div>
-    <div class="row card" style="gap:14px">${teamBadge({ name: nm || 'T', color: col }, 46)}<div class="col" style="gap:3px"><b style="font-size:17px">${esc(clean(nm, 30) || 'Your team')}</b><span class="small">You lead this team</span></div></div>
+    <div class="row card" style="gap:14px"><span id="tprev">${teamBadge({ name: nm || 'T', color: col }, 46)}</span><div class="col" style="gap:3px"><b id="tprevn" style="font-size:17px">${esc(clean(nm, 30) || 'Your team')}</b><span class="small">You lead this team</span></div></div>
+    ${nameField()}
     <span class="lab">TEAM NAME</span>
     <input class="input" data-in="tname" value="${esc(nm)}" placeholder="Westside Baseball" maxlength="30" autocapitalize="words" enterkeyhint="done">
     <span class="lab">TEAM COLOR</span>
     <div class="sw-row" style="flex-wrap:wrap;gap:10px 0">${TEAMC.map((c, i) => `<button class="sw ${col === i ? 'on' : ''}" data-act="tcolor" data-v="${i}" aria-label="Team color ${i + 1}" style="width:25%;justify-content:center"><i style="background:${c}"></i>${col === i ? ic('check', 18, inkOn(c), 3) : ''}</button>`).join('')}</div>
     <div class="grow"></div>
-    <button class="btn white" data-act="createTeam" ${clean(nm, 30) ? '' : 'disabled'} data-need="tname">Create team</button>
-    ${onb ? '<div class="dots"><i></i><i class="on" style="background:var(--ink)"></i></div>' : ''}
+    <button class="btn white" data-act="createTeam" ${clean(nm, 30) && nameOk() ? '' : 'disabled'} data-need="tname${S.name ? '' : ',myname'}">Create team</button>
   </div>`;
 }
 function vJoin() {
-  const c = ui.code, onb = !S.onboarded;
+  const c = ui.code;
   return `<div class="scr">
-    ${onb ? stepHdr('STEP 2 OF 2') : hdr('Join a team')}
+    ${hdr('Join a team')}
     <div class="col"><h1 class="h1">Got a team code?</h1><p class="lede">Ask your coach or team leader for the six-character code.</p></div>
     <label class="codebox">${[0, 1, 2, 3, 4, 5].map(i => `<span class="cell ${i === Math.min(c.length, 5) ? 'cur' : ''}">${esc(c[i] || '')}</span>`).join('')}
       <input id="codeIn" data-in="code" value="${esc(c)}" maxlength="6" autocapitalize="characters" autocomplete="one-time-code" spellcheck="false" aria-label="Team code" enterkeyhint="go"></label>
     ${ui.codeErr ? `<p style="margin:0;color:${RED};font-size:13px;font-weight:700">${esc(ui.codeErr)}</p>` : ''}
+    ${nameField()}
     <div class="row" style="gap:12px"><i style="flex:1;height:1px;background:var(--line)"></i><span class="lab" style="color:var(--dim)">OR</span><i style="flex:1;height:1px;background:var(--line)"></i></div>
     <div class="row card" style="gap:14px;padding:14px 16px 14px 14px"><span class="av" style="width:46px;height:46px;border-radius:12px">${ic('qr', 22, INK, 2)}</span><div class="col" style="gap:3px;flex:1"><b style="font-size:15px">Scan a QR code</b><span class="small">Point your phone camera at the team’s code</span></div></div>
     <div class="grow"></div>
     <div class="row" style="justify-content:center;gap:8px"><i style="width:8px;height:8px;border-radius:4px;background:${GREEN}"></i><span class="small" style="color:var(--mute)">Your team will see when you’re up</span></div>
-    <button class="btn white" data-act="joinTeam" ${c.length === 6 && !ui.looking ? '' : 'disabled'}>${ui.looking ? 'Looking for your team…' : 'Join team'}</button>
+    <button class="btn white" data-act="joinTeam" ${c.length === 6 && nameOk() && !ui.looking ? '' : 'disabled'} data-need="code${S.name ? '' : ',myname'}">${ui.looking ? 'Looking for your team…' : 'Join team'}</button>
   </div>`;
 }
 
 /* ================= Home ================= */
 function vHome() {
   const team = activeTeam();
-  if (!team) return `<div class="scr center"><div class="grow"></div><h1 class="h1">You’re not on a team yet</h1><p class="lede">Create one or join with a code.</p><div class="grow"></div><button class="btn white" data-act="startCreate">Create a team</button><button class="btn outline" data-act="startJoin">Join with a code</button></div>`;
+  if (!team) return `<div class="scr" style="gap:16px">
+    <div class="teamhdr"><img src="logo.svg" width="34" height="34" alt="" style="flex:none"><b style="font-size:17px;flex:1">Roll Call</b>${S.name ? meAv() : ''}</div>
+    <div class="grow"></div>
+    <div class="col" style="align-items:center;text-align:center;gap:16px">
+      <img src="logo.svg" width="133" height="133" alt="Roll Call" style="display:block">
+      <div style="height:14px"></div>
+      <h1 class="caps" style="font-size:28px">NO ALARMS YET</h1>
+      <p class="lede" style="font-size:15px;max-width:290px">Join your team with a code, or start a team and set the first alarm.</p>
+    </div>
+    <div class="grow"></div>
+    <button class="btn white" data-act="startJoin">Join with a code</button>
+    <button class="btn outline" data-act="startCreate">Create a team</button>
+    <p class="small" style="margin:0;text-align:center">For teams, study groups, clubs and friends.</p>
+  </div>`;
   const code = team.code, lead = isLeader(code), up = upcoming(code), ms = members(code), snz = snoozedNow();
   const cards = up.map((o, i) => {
     const tl = tally(code, o), going = tl.ms.length - tl.rest.length, avs = tl.ms.filter(x => x.s.st !== 'rest').slice(0, 3);
@@ -774,7 +779,7 @@ function vSheet() {
 
 /* ================= Render ================= */
 const $app = document.getElementById('app');
-const VIEWS = { title: vTitle, setup: vSetup, create: vCreate, join: vJoin, home: vHome, alarm: vAlarm, newAlarm: vNewAlarm, invite: vInvite, teams: vTeams, profile: vProfile, ring: vRing, check: vCheck, up: vUp, allup: vAllUp };
+const VIEWS = { setup: vSetup, create: vCreate, join: vJoin, home: vHome, alarm: vAlarm, newAlarm: vNewAlarm, invite: vInvite, teams: vTeams, profile: vProfile, ring: vRing, check: vCheck, up: vUp, allup: vAllUp };
 let drag = null;
 function render(force) {
   if (drag || (ui.typing && !force)) return;
@@ -834,29 +839,30 @@ function triggerTest(alarmId) {
   pub(`${NS}/x/${team.code}`, x);
   buzz(40); toast('Test alarm rings for the whole team in 8 seconds');
 }
+function takeName() { if (S.name) return true; const n = clean(ui.form.myname, 24); if (!n) return false; S.name = n; S.color = Math.floor(Math.random() * MEC.length); save(); return true; }
 const ACT = {
   back, home: () => { ui.allSeen[ui.upCtx && ui.upCtx.occ] = true; home(); }, close: () => { ui.sheet = null; render(true); },
-  startCreate: () => { ui.intent = 'create'; ui.form = {}; S.onboarded ? go('create') : go('setup'); },
-  startJoin: () => { ui.intent = 'join'; ui.codeErr = ''; S.onboarded ? go('join') : go('setup'); },
+  startCreate: () => { ui.intent = 'create'; ui.form = {}; go('create'); },
+  startJoin: () => { ui.intent = 'join'; ui.codeErr = ''; go('join'); },
   pcolor: v => { ui.form.color = +v; render(true); },
   setupNext: () => { const name = clean(ui.form.name ?? S.name, 24); if (!name) return; S.name = name; S.color = ui.form.color ?? S.color; save();
     if (ui.editProfile) { ui.editProfile = false; publishMe(); back(); toast('Profile saved'); return; }
     go(ui.intent === 'join' || JOIN ? 'join' : 'create'); },
   tcolor: v => { ui.form.tcolor = +v; render(true); },
   createTeam: () => {
-    const name = clean(ui.form.tname, 30); if (!name) return;
+    const name = clean(ui.form.tname, 30); if (!name || !takeName()) return;
     let code = makeCode(); while (S.own[code]) code = makeCode();
     const t = { code, name, color: ui.form.tcolor ?? 0, leaderKey: S.key, leaderName: S.name, alarms: [], removed: [], passes: {}, created: Date.now(), ts: Date.now() };
     S.own[code] = t; S.teams.push({ code, at: Date.now() }); S.active = code; S.onboarded = true; save();
     watch(code); publishTeam(code); publishMe(); ui.form = {}; home(); toast(name + ' is ready. Set your first alarm.');
   },
   joinTeam: async () => {
-    const code = ui.code; if (code.length !== 6) return;
+    const code = ui.code; if (code.length !== 6 || !nameOk()) return;
     if (isMember(code)) { S.active = code; save(); home(); return; }
     ui.looking = true; ui.codeErr = ''; render(true);
     const t = await lookup(code); ui.looking = false;
     if (!t) { ui.codeErr = 'No team with that code. Check it and try again.'; render(true); return; }
-    S.teams.push({ code, at: Date.now() }); S.active = code; S.onboarded = true; S.cache[code] = t; save(); watch(code); publishMe();
+    takeName(); S.teams.push({ code, at: Date.now() }); S.active = code; S.onboarded = true; S.cache[code] = t; save(); watch(code); publishMe();
     ui.code = ''; if (JOIN) history.replaceState(null, '', location.pathname);
     home(); toast('You joined ' + t.name);
   },
@@ -927,8 +933,9 @@ $app.addEventListener('input', e => {
   const v = e.target.value;
   if (k === 'code') { ui.code = v.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6); e.target.value = ui.code; ui.codeErr = ''; ui.typing = false; render(true); return; }
   if (k === 'time') { const [h, m] = v.split(':').map(Number); if (isFinite(h) && isFinite(m)) { ui.draft.hh = h; ui.draft.mm = m; } ui.typing = false; render(true); return; }
+  if (k === 'tname') { const tp = document.getElementById('tprev'), tn = document.getElementById('tprevn'); if (tp) tp.innerHTML = teamBadge({ name: v || 'T', color: ui.form.tcolor ?? 0 }, 46); if (tn) tn.textContent = clean(v, 30) || 'Your team'; }
   if (k === 'aname') ui.draft.name = v; else if (k === 'aplace') ui.draft.place = v; else ui.form[k] = v;
-  const need = $app.querySelector(`[data-need="${k}"]`); if (need) need.disabled = !clean(v, 30);
+  $app.querySelectorAll('[data-need]').forEach(b => { if (!b.dataset.need.split(',').includes(k)) return; b.disabled = !b.dataset.need.split(',').every(n => n === 'code' ? ui.code.length === 6 : !!clean(($app.querySelector(`[data-in="${n}"]`) || {}).value, 30)); });
 });
 $app.addEventListener('focusin', e => { if (e.target.dataset && e.target.dataset.in && e.target.dataset.in !== 'time') ui.typing = true; });
 $app.addEventListener('focusout', () => { ui.typing = false; setTimeout(() => render(true), 0); });
