@@ -10,7 +10,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fustat:wght@400;600;700&family=Montserrat:wght@500;600;700;800&display=swap">
 <style>
 :root{--bg:#161616;--card:#1f1f1f;--card2:#262626;--line:#2c2c2c;--ink:#f2f2f2;--mute:#a3a3a3;--dim:#7a7a7a;--green:#8bc34a;--amber:#fad77c;--gray:#494949;--acc:#dc4a4a;--onacc:#fff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -89,6 +89,27 @@ input{font-family:inherit}
 .avs{display:flex;gap:3px}
 .avs .av{width:26px;height:26px;font-size:10px}
 .wk{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:2px}.wk i{display:block;width:28px;height:3px;border-radius:2px;background:transparent;margin-bottom:-1px}.wk.on i{background:var(--acc)}
+.na{background:#1c1c1c linear-gradient(#1d1d1d,#1d1d1d) top/100% 298px no-repeat;font-family:Fustat,Montserrat,sans-serif}
+.na .hdr .t{font-family:Montserrat,sans-serif}
+.tp{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:36px 0 0;min-height:186px}
+.tpd{position:relative;display:flex;flex-direction:column;gap:14px;padding:0}
+.chev{position:relative;width:44px;height:30px;display:flex;align-items:center;justify-content:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.apm{width:48px;height:33px;border-radius:14px;font-family:Fustat,sans-serif;font-size:14px;font-weight:700;border:1.5px solid #fff;color:#fff}
+.apm.on{background:#fff;color:#7a2b2b}
+.nabody{display:flex;flex-direction:column;flex:1;margin:0 -24px;padding:24px 24px 0;background:repeating-linear-gradient(180deg,rgba(255,255,255,.02) 0 1px,transparent 1px 6px)}
+.alab{font-size:11px;font-weight:700;color:#8f8f8f;letter-spacing:.02em;font-family:Fustat,sans-serif}
+.afield{height:52px;margin-top:10px;border-radius:12px;background:#252525;border:1.5px solid #2e2e2e;color:#fff;font-family:Fustat,sans-serif;font-size:16px;padding:0 18px;outline:none;width:100%}
+.afield::placeholder{color:#8c8c8c}.afield:focus{border-color:#555}
+.arow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;border-bottom:1px solid #2e2e2e;width:100%;text-align:left}
+.arow:first-of-type{border-top:1px solid #2e2e2e}
+.aval{font-family:Fustat,sans-serif;font-size:16px;font-weight:600;color:#fff;text-align:right;background:none;border:0;outline:none;min-width:0;flex:1}
+.aval::placeholder{color:#6a6a6a}
+.aday{width:40px;height:40px;border-radius:20px;border:1.5px solid #2e2e2e;font-family:Fustat,sans-serif;font-size:15px;font-weight:700;color:#8f8f8f}
+.aday.on{background:var(--acc);border-color:var(--acc);color:#2a1f0a}
+.atog{width:46px;height:26px;border-radius:13px;background:#333;position:relative;flex:none;transition:background .2s}
+.atog i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:10px;background:#8f8f8f;transition:all .2s}
+.atog.on{background:var(--acc)}.atog.on i{left:23px;background:#fff}
+.num{font-family:Montserrat,system-ui,sans-serif;font-weight:700;line-height:.86;letter-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap;display:block;flex:none}
 .tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 .lb{display:flex;align-items:center;gap:12px;padding:8px 4px;border-bottom:1px solid #262626}
 .lb .rk{width:20px;text-align:center;font-size:16px;font-weight:800}
@@ -144,7 +165,7 @@ const JOIN = (Q.get('join') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice
 const GREEN = '#8bc34a', AMBER = '#fad77c', RED = '#dc4a4a', INK = '#f2f2f2', MUTE = '#a3a3a3', DIM = '#7a7a7a';
 const TEAMC = ['#dc4a4a', '#3d6cc9', '#2f9a62', '#e6d199', '#d9822b', '#8e4cbf', '#1f8f94', '#cc4a8a'];
 const MEC = ['#8bc34a', '#dc4a4a', '#3d6cc9', '#e6d199', '#fad77c', '#e07bb5'];
-const SOUNDS = ['Rise', 'Whistle', 'Buzzer', 'Chime'];
+const SOUNDS = ['Rise', 'Whistle', 'Buzzer', 'Chime', 'Stadium horn'];
 const D1 = ['S', 'M', 'T', 'W', 'T', 'F', 'S'], DAYN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const FAKES = [
@@ -197,11 +218,7 @@ const I = {
 const ic = (n, size = 20, color = 'currentColor', sw = 2.4) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
 const FONT = { '0': ['01110', '10001', '10011', '10101', '11001', '10001', '01110'], '1': ['00100', '01100', '00100', '00100', '00100', '00100', '01110'], '2': ['01110', '10001', '00001', '00010', '00100', '01000', '11111'], '3': ['11111', '00010', '00100', '00010', '00001', '10001', '01110'], '4': ['00010', '00110', '01010', '10010', '11111', '00010', '00010'], '5': ['11111', '10000', '11110', '00001', '00001', '10001', '01110'], '6': ['00110', '01000', '10000', '11110', '10001', '10001', '01110'], '7': ['11111', '00001', '00010', '00100', '01000', '01000', '01000'], '8': ['01110', '10001', '10001', '01110', '10001', '10001', '01110'], '9': ['01110', '10001', '10001', '01111', '00001', '00010', '01100'], ':': ['0', '0', '1', '0', '1', '0', '0'] };
 function led(text, p, on = '#ffffff', off = null, label) {
-  const r = p * 0.4; let x = 0, a = '', b = '';
-  const dot = (cx, cy) => `M${(cx - r).toFixed(1)} ${cy.toFixed(1)}a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(2 * r).toFixed(1)} 0a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(-2 * r).toFixed(1)} 0`;
-  [...String(text)].forEach((ch, i) => { const g = FONT[ch]; if (!g) return; if (i) x += p; g.forEach((row, ry) => [...row].forEach((bit, cx) => { const d = dot(x + cx * p + p / 2, ry * p + p / 2); if (bit === '1') a += d; else b += d; })); x += g[0].length * p; });
-  const w = Math.ceil(x), h = Math.ceil(7 * p);
-  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label || text)}" style="flex:none;display:block">${off ? `<path d="${b}" fill="${off}"/>` : ''}<path d="${a}" fill="${on}"/></svg>`;
+  return `<span class="num" role="img" aria-label="${esc(label || text)}" style="font-size:${Math.round(p * 9.5)}px;color:${on}">${esc(text)}</span>`;
 }
 const LENS = [11, 7, 13, 9, 6, 12, 8, 14, 7, 10, 12, 6, 9, 13, 8, 11, 7, 12, 10, 6, 13, 9, 7, 11, 8, 12, 6, 10, 14, 7, 9, 12, 8, 11, 6, 13, 10, 7, 12, 9, 11, 8, 13, 7, 10, 12, 6, 9];
 function burst(size, r1, n, colorAt, scale, sw) {
@@ -275,7 +292,7 @@ function sub(t) { if (subs.has(t)) return; subs.add(t); clients.forEach(c => c &
 function pub(t, obj, retain = true) { const b = obj == null ? '' : JSON.stringify(obj); clients.forEach(c => { if (c && c.ok) try { c.publish(t, b, { retain, qos: 1 }); } catch (e) {} }); }
 function watch(code) { sub(`${NS}/t/${code}`); sub(`${NS}/m/${code}/+`); sub(`${NS}/x/${code}`); sub(`${NS}/p/${code}/${S.key}`); }
 function publishTeam(code) { const t = S.own[code]; if (!t) return; t.ts = Date.now(); save(); pub(`${NS}/t/${code}`, t); dirty = true; }
-const myDoc = code => { const m = S.teams.find(x => x.code === code); return { key: S.key, name: S.name, color: S.color, at: m ? m.at : Date.now(), ring: S.ring[code] || {}, pass: S.pass[code] || {}, ts: Date.now() }; };
+const myDoc = code => { const m = S.teams.find(x => x.code === code); return { key: S.key, name: S.name, color: S.color, photo: S.photo || '', at: m ? m.at : Date.now(), ring: S.ring[code] || {}, pass: S.pass[code] || {}, ts: Date.now() }; };
 function publishMe() { save(); if (!S.onboarded) return; for (const m of S.teams) pub(`${NS}/m/${m.code}/${S.key}`, myDoc(m.code)); dirty = true; }
 function publishAll() { for (const code of Object.keys(S.own)) if (isMember(code)) pub(`${NS}/t/${code}`, S.own[code]); publishMe(); }
 S.teams.forEach(m => watch(m.code));
@@ -416,6 +433,7 @@ function play(name) {
   if (!audio || audio.state !== 'running') return;
   if (name === 'Whistle') { for (let i = 0; i < 6; i++) note('sine', 2600, i * 0.09, 0.08, 0.14, 2900); note('sine', 2700, 0.6, 0.5, 0.14); }
   else if (name === 'Buzzer') { note('square', 140, 0, 0.9, 0.12); note('sawtooth', 143, 0, 0.9, 0.06); }
+  else if (name === 'Stadium horn') { [[0, .5], [.6, .5], [1.2, 1]].forEach(([t, l]) => { note('sawtooth', 233, t, l, 0.09); note('sawtooth', 294, t, l, 0.07); note('square', 349, t, l, 0.04); }); }
   else if (name === 'Chime') { [1047, 1319, 1568, 2093].forEach((f, i) => note('sine', f, i * 0.16, 0.5, 0.14)); }
   else { [523, 659, 784, 1047].forEach((f, i) => note('triangle', f, i * 0.12, 0.22, 0.16)); [523, 659, 784, 1047].forEach((f, i) => note('triangle', f, 0.6 + i * 0.12, 0.22, 0.16)); }
 }
@@ -431,31 +449,31 @@ function toast(t) { ui.toast = t; ui.toastT = Date.now(); render(true); }
 /* ================= Shared pieces ================= */
 const hdr = (title, right = '', act = 'back') => `<div class="hdr"><button class="icon-btn" data-act="${act}" aria-label="Back" style="margin-left:-8px">${ic('back', 24, INK)}</button><span class="t">${esc(title)}</span>${right}</div>`;
 const stepHdr = (label, act = 'back') => `<div class="hdr"><button class="icon-btn" data-act="${act}" aria-label="Back" style="margin-left:-8px">${ic('back', 24, INK)}</button><span class="stepl">${esc(label)}</span></div>`;
-const av = (m, size = 36, opts = {}) => { const c = mColor(m), fs = Math.round(size * (initials(m.name).length > 1 ? .32 : .38)); return `<span class="av" style="width:${size}px;height:${size}px;font-size:${fs}px;${opts.fill ? `background:${c};color:${inkOn(c)}` : `color:${c}`}">${esc(m.me ? (size < 30 ? 'Y' : 'YOU') : initials(m.name))}</span>`; };
+const pimg = (src, size) => `<img src="${esc(src)}" alt="" width="${size}" height="${size}" style="width:${size}px;height:${size}px;border-radius:50%;object-fit:cover;display:block">`;
+const okPhoto = x => typeof x === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(x) && x.length < 60000;
+const av = (m, size = 36, opts = {}) => { if (okPhoto(m.photo)) return `<span class="av" style="width:${size}px;height:${size}px">${pimg(m.photo, size)}</span>`; const c = mColor(m), fs = Math.round(size * (initials(m.name).length > 1 ? .32 : .38)); return `<span class="av" style="width:${size}px;height:${size}px;font-size:${fs}px;${opts.fill ? `background:${c};color:${inkOn(c)}` : `color:${c}`}">${esc(m.me ? (size < 30 ? 'Y' : 'YOU') : initials(m.name))}</span>`; };
 const RC = { up: GREEN, snz: AMBER, asleep: '#5a5a5a', missed: '#5a5a5a', rest: '#3a3a3a', null: GREEN };
 const rav = (m, st, size = 48) => { const dash = st === 'asleep' || st === 'rest' || st === 'missed'; const inner = size - 12; const lbl = m.me ? 'YOU' : initials(m.name); return `<span class="ring-av ${dash ? 'dash' : ''}" style="width:${size}px;height:${size}px;--rc:${m.me && st == null ? INK : RC[st]}"><i></i><b style="width:${inner}px;height:${inner}px;font-size:${Math.round(size * (lbl.length > 2 ? .22 : .3))}px;color:${st === 'rest' ? DIM : INK}">${esc(lbl)}</b></span>`; };
 const swatches = (act, list, cur) => `<div class="sw-row">${list.map((c, i) => `<button class="sw ${cur === i ? 'on' : ''}" data-act="${act}" data-v="${i}" aria-label="Color ${i + 1}"><i style="background:${c}"></i>${cur === i ? ic('check', 18, inkOn(c), 3) : ''}</button>`).join('')}</div>`;
 const teamBadge = (t, size = 34) => { const c = acc(t); return `<span class="badge" style="width:${size}px;height:${size}px;background:${c};color:${inkOn(c)};font-size:${Math.round(size * .45)}px">${esc((clean(t && t.name, 30) || 'T')[0].toUpperCase())}</span>`; };
-const meAv = (size = 34) => { const c = MEC[S.color] || GREEN; return `<button class="av" data-act="profile" aria-label="Profile" style="width:${size}px;height:${size}px;font-size:${Math.round(size * .4)}px;color:${c}">${esc(initials(S.name || 'Y'))}</button>`; };
+const meAv = (size = 34) => { const c = MEC[S.color] || GREEN; if (okPhoto(S.photo)) return `<button class="av" data-act="profile" aria-label="Profile" style="width:${size}px;height:${size}px">${pimg(S.photo, size)}</button>`; return `<button class="av" data-act="profile" aria-label="Profile" style="width:${size}px;height:${size}px;font-size:${Math.round(size * .4)}px;color:${c}">${esc(initials(S.name || 'Y'))}</button>`; };
 
 /* ================= Screens: create, join ================= */
 const nameField = () => S.name ? '' : `<span class="lab">YOUR NAME</span><input class="input" data-in="myname" value="${esc(ui.form.myname || '')}" placeholder="What your team calls you" maxlength="24" autocapitalize="words" autocomplete="given-name" enterkeyhint="done">`;
 const nameOk = () => !!(S.name || clean(ui.form.myname, 24));
 function vSetup() {
-  const f = ui.form, name = f.name ?? S.name, col = f.color ?? S.color, c = MEC[col] || GREEN;
+  const f = ui.form, name = f.name ?? S.name, phone = f.phone ?? (S.phone || ''), email = f.email ?? (S.email || '');
   return `<div class="scr">
-    ${ui.editProfile ? hdr('Edit profile') : stepHdr('STEP 1 OF 2')}
-    <div class="col"><h1 class="h1">${ui.editProfile ? 'Your name and color' : 'Set up your profile'}</h1><p class="lede">Your team sees this name and color when you wake up.</p></div>
-    <div class="col" style="align-items:center;gap:12px">
-      <div style="position:relative;display:flex;align-items:center;justify-content:center"><span class="badge" style="width:104px;height:104px;background:${c};color:${inkOn(c)};font-size:42px">${esc(clean(name, 30) ? initials(name) : '?')}</span></div>
-    </div>
+    ${hdr('Edit profile')}
     <span class="lab">NAME</span>
-    <input class="input" data-in="name" value="${esc(name)}" placeholder="Your first name" maxlength="24" autocapitalize="words" autocomplete="given-name" enterkeyhint="done">
-    <span class="lab">COLOR</span>
-    ${swatches('pcolor', MEC, col)}
+    <input class="input" data-in="name" value="${esc(name)}" placeholder="Your name" maxlength="24" autocapitalize="words" autocomplete="name" enterkeyhint="done">
+    <span class="lab">CONNECT PHONE NUMBER</span>
+    <input class="input" type="tel" data-in="phone" value="${esc(phone)}" placeholder="(555) 555-0123" maxlength="20" autocomplete="tel" inputmode="tel" enterkeyhint="done">
+    <span class="lab">CONNECT EMAIL</span>
+    <input class="input" type="email" data-in="email" value="${esc(email)}" placeholder="you@example.com" maxlength="60" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+    <p class="small" style="margin:0">Your team sees your name. Your phone number and email stay on this phone.</p>
     <div class="grow"></div>
-    <button class="btn white" data-act="setupNext" ${clean(name, 24) ? '' : 'disabled'} data-need="name">${ui.editProfile ? 'Save' : 'Continue'}</button>
-    ${ui.editProfile ? '' : '<div class="dots"><i class="on" style="background:var(--ink)"></i><i></i></div>'}
+    <button class="btn white" data-act="setupNext" ${clean(name, 24) ? '' : 'disabled'} data-need="name">Save</button>
   </div>`;
 }
 function vCreate() {
@@ -513,7 +531,7 @@ function vHome() {
     return `<div class="acard" data-act="openAlarm" data-v="${o.al.id}">
       <div class="row sb"><span class="lab">${i === 0 ? 'NEXT ALARM' : i === 1 ? 'THEN' : 'LATER'}</span>${lead ? `<button class="row" data-act="editAlarm" data-v="${o.al.id}" style="gap:5px;color:var(--acc);font-size:12px;font-weight:700">${ic('pen', 13, 'currentColor')}Edit</button>` : `<span class="lab" style="color:var(--dim)">${i + 1} of ${up.length}</span>`}</div>
       <b style="font-size:18px">${esc(o.al.name)}</b>
-      <div class="row" style="gap:8px;align-items:flex-end" data-hold="test" data-v="${o.al.id}">${led(hm(o.al.hh, o.al.mm), 8, '#ffffff', '#303030')}<b style="font-size:14px;color:#d6d6d6">${apm(o.al.hh)}</b></div>
+      <div class="row" style="gap:8px;align-items:flex-end" data-hold="test" data-v="${o.al.id}">${led(hm(o.al.hh, o.al.mm), 7.05)}<b style="font-size:14px;color:#d6d6d6">${apm(o.al.hh)}</b></div>
       <span style="font-size:13px;font-weight:600;color:#bdbdbd">${esc(dateLabel(new Date(o.t)))} · ${countdown(o.t - Date.now())}${o.al.place ? ' · ' + esc(o.al.place) : ''}</span>
       <div class="row" style="gap:10px;padding-top:12px;border-top:1px solid #2c2c2c">
         <div class="avs">${avs.map(x => `<span class="av" style="background:${mColor(x.m)};color:${inkOn(mColor(x.m))}">${esc(x.m.me ? 'Y' : initials(x.m.name))}</span>`).join('')}${going > 3 ? `<span class="av" style="color:var(--mute)">+${going - 3}</span>` : ''}</div>
@@ -596,23 +614,29 @@ function vAlarm() {
 }
 function vNewAlarm() {
   const team = activeTeam(); if (!team) return vHome();
-  const d = ui.draft; const hh = d.hh, mm = d.mm;
-  return `<div class="scr" style="gap:14px">
-    ${hdr(d.id ? 'Edit alarm' : 'New alarm')}
-    <div class="row" style="padding:0">${teamBadge(team)}<div class="col" style="gap:2px;flex:1"><span class="lab" style="color:var(--dim)">FOR TEAM</span><b style="font-size:15px">${esc(team.name)}</b></div></div>
-    <div class="timebox">
-      <div class="tb" style="width:80px">${led(String(h12(hh)), 6)}</div>${led(':', 6, MUTE)}<div class="tb" style="width:110px;box-shadow:inset 0 0 0 2px var(--ink);background:#2a2a2a">${led(String(mm).padStart(2, '0'), 6)}</div>
-      <input type="time" data-in="time" value="${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}" aria-label="Alarm time">
-      <div class="seg"><button class="${hh < 12 ? 'on' : ''}" data-act="ampm" data-v="am">AM</button><button class="${hh >= 12 ? 'on' : ''}" data-act="ampm" data-v="pm">PM</button></div>
+  const d = ui.draft, f = d.f || 'h', hh = d.hh, mm = d.mm, H = String(h12(hh)), M = String(mm).padStart(2, '0');
+  const chev = (dir, show) => `<button class="chev" ${show ? `data-rep="${dir}"` : 'tabindex="-1" style="visibility:hidden"'} aria-label="${dir === 'up' ? 'Later' : 'Earlier'}"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="var(--acc)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="${dir === 'up' ? 'M4 14l7-7 7 7' : 'M4 8l7 7 7-7'}"/></svg></button>`;
+  const fld = (k, txt) => `<div class="col" style="align-items:center;gap:6px">${chev('up', f === k)}<button data-act="tfield" data-v="${k}" aria-label="${k === 'h' ? 'Hour' : 'Minutes'}" style="display:flex">${led(txt, 9.4, f === k ? 'var(--acc)' : '#ffffff')}</button>${chev('down', f === k)}</div>`;
+  const row = (label, right, act) => `<${act ? `button data-act="${act}"` : 'div'} class="arow"><span class="alab">${label}</span>${right}</${act ? 'button' : 'div'}>`;
+  return `<div class="scr na" style="gap:0;padding-top:calc(env(safe-area-inset-top) + 28px)">
+    <div class="hdr" style="min-height:24px"><button class="icon-btn" data-act="back" aria-label="Back" style="margin-left:-8px;width:32px;height:32px">${ic('back', 24, INK)}</button><span class="t" style="font-size:20px">${d.id ? 'Edit alarm' : 'New alarm'}</span></div>
+    <div class="tp">
+      <div class="row" style="gap:4px;align-items:center">${fld('h', H)}${led(':', 9.4)}${fld('m', M)}</div>
+      <div class="col" style="gap:6px;flex:none"><button class="apm ${hh < 12 ? 'on' : ''}" data-act="ampm" data-v="am">AM</button><button class="apm ${hh >= 12 ? 'on' : ''}" data-act="ampm" data-v="pm">PM</button></div>
     </div>
-    <span class="lab">REPEAT</span>
-    <div class="days">${D1.map((x, i) => `<button class="day ${d.days[i] ? 'on' : ''}" data-act="day" data-v="${i}" aria-label="${DAYN[i]}">${x}</button>`).join('')}</div>
-    <span class="lab">WAKE-UP CHECK</span>
-    <div class="opt3"><button class="${d.check === 'swipe' ? 'on' : ''}" data-act="check" data-v="swipe">${ic('swipe', 24, 'currentColor', 2.2)}Swipe</button><button class="${d.check === 'shake' ? 'on' : ''}" data-act="check" data-v="shake">${ic('shake', 24, 'currentColor', 2.2)}Shake</button></div>
-    <div class="row card" style="padding:0 16px;gap:10px">${ic('pen', 16, DIM)}<input class="input sm" style="padding:0;background:none" data-in="aname" value="${esc(d.name)}" placeholder="Alarm name" maxlength="30"></div>
-    <div class="row card" style="padding:0 16px;gap:10px">${ic('pin', 16, DIM)}<input class="input sm" style="padding:0;background:none" data-in="aplace" value="${esc(d.place)}" placeholder="Where (optional)" maxlength="30"></div>
-    <div class="grow"></div>
-    <button class="btn red" data-act="saveAlarm" ${clean(d.name, 30) ? '' : 'disabled'} data-need="aname">${d.id ? 'Save alarm' : 'Create alarm'}</button>
+    <div class="nabody">
+      <span class="alab" style="font-weight:600;font-size:12px;color:#8c8c8c">TITLE</span>
+      <input class="afield" data-in="aname" value="${esc(d.name)}" placeholder="Alarm title" maxlength="30" autocapitalize="sentences" enterkeyhint="done">
+      <div style="height:22px"></div>
+      <div class="arow col" style="align-items:stretch;gap:12px;padding:14px 0 17px"><span class="alab">REPEAT</span>
+        <div class="days">${D1.map((x, i) => `<button class="aday ${d.days[i] ? 'on' : ''}" data-act="day" data-v="${i}" aria-label="${DAYN[i]}">${x}</button>`).join('')}</div></div>
+      ${row('WHERE', `<input class="aval" data-in="aplace" value="${esc(d.place)}" placeholder="Add place" maxlength="30" enterkeyhint="done">`)}
+      ${row('SOUND', `<span class="aval">${esc(d.sound || 'Stadium horn')}&nbsp; ›</span>`, 'alarmSound')}
+      ${row('WAKE-UP CHECK', `<span class="aval">${d.check === 'shake' ? 'Shake' : 'Swipe'}&nbsp; ›</span>`, 'checkCycle')}
+      ${row('LET PLAYERS SNOOZE', `<span class="atog ${d.snooze === false ? '' : 'on'}"><i></i></span>`, 'snzToggle')}
+      <div class="grow" style="min-height:28px"></div>
+      <button class="btn" style="height:55px;background:var(--acc);color:${inkOn(acc(team)) === '#ffffff' ? '#2a1f0a' : '#2a1f0a'};font-family:Fustat,Montserrat,sans-serif;font-size:16px;font-weight:700" data-act="saveAlarm" ${clean(d.name, 30) ? '' : 'disabled'} data-need="aname">${d.id ? 'Save alarm' : 'Send to team'}</button>
+    </div>
   </div>`;
 }
 function qrSvg(text) {
@@ -676,7 +700,7 @@ function vProfile() {
   return `<div class="scr" style="gap:16px">
     ${hdr('Profile')}
     <div class="col" style="align-items:center;gap:10px">
-      <button data-act="editProfile" aria-label="Edit profile" style="position:relative;display:flex"><span class="badge" style="width:96px;height:96px;background:${c};color:${inkOn(c)};font-size:38px">${esc(initials(S.name))}</span><span class="badge" style="position:absolute;right:-2px;bottom:-2px;width:32px;height:32px;background:#2a2a2a;box-shadow:0 0 0 3px var(--bg)">${ic('pen', 14, INK, 2.4)}</span></button>
+      <button data-act="avatarSheet" aria-label="Edit picture" style="position:relative;display:flex">${okPhoto(S.photo) ? pimg(S.photo, 96) : `<span class="badge" style="width:96px;height:96px;background:${c};color:${inkOn(c)};font-size:38px">${esc(initials(S.name))}</span>`}<span style="position:absolute;right:-26px;top:-4px">${ic('pen', 22, INK, 2.2)}</span></button>
       <b style="font-size:26px;font-weight:800">${esc(S.name)}</b>
       ${titleChip() === 'NEW MEMBER' ? '' : `<span class="chip" style="color:${GREEN}">${esc(titleChip())}</span>`}
     </div>
@@ -708,7 +732,7 @@ function vRing() {
     <span style="font-size:13px;font-weight:600;color:#9a9a9a">${esc(c.al.name)}${c.test ? ' · test' : ''}</span>
     <div class="grow" style="min-height:10px"></div>
     <div class="swipe" id="swipe" style="width:100%"><i class="fillbar" id="swfill" style="width:0"></i><div class="knob" id="knob">${ic('arrow', 22, '#2a1f0a', 2.6)}</div><span>Swipe — I’m up</span></div>
-    <button class="btn amber" style="height:68px;border-radius:34px;font-size:17px;font-weight:600" data-act="snooze" ${left > 0 ? '' : 'disabled'}>${left > 0 ? `Snooze · ${left} left` : 'No snoozes left'}</button>
+    ${c.al.snooze === false ? '' : `<button class="btn amber" style="height:68px;border-radius:34px;font-size:17px;font-weight:600" data-act="snooze" ${left > 0 ? '' : 'disabled'}>${left > 0 ? `Snooze · ${left} left` : 'No snoozes left'}</button>`}
   </div>`;
 }
 function vCheck() {
@@ -733,10 +757,10 @@ function vUp() {
   const pts = [onTime ? '+50 on time' : '', noSnz ? '+20 no snooze' : ''].filter(Boolean).join(' · ') || 'Up is up. Points come with no snooze.';
   const asleep = tl.asleep.concat(tl.rest);
   return `<div class="scr" style="gap:16px">
-    <div class="col" style="align-items:center;gap:12px;margin-top:-6px"><h1 class="caps" style="font-size:34px">YOU’RE UP</h1>${led(clockS(mine.at || Date.now()), 3.6, '#bdbdbd', '#2a2a2a')}</div>
+    <div class="col" style="align-items:center;gap:12px;margin-top:-6px"><h1 class="caps" style="font-size:34px">YOU’RE UP</h1>${led(clockS(mine.at || Date.now()), 2.6, '#bdbdbd', '#2a2a2a')}</div>
     <div class="row" style="background:#141414;border-radius:34px;padding:16px 20px 16px 26px;gap:22px;margin-top:8px">${led(String(me + 1), 4.4)}<div class="col" style="gap:4px"><b style="font-size:22px;font-weight:700">${ordinal(me + 1)} one up</b><span style="font-size:12px;font-weight:600;color:${GREEN}">${pts}</span></div></div>
     <span class="lab">UP · ${tl.up.length} OF ${tl.active.length}</span>
-    <div style="margin-top:-8px">${tl.up.map((x, i) => `<div class="lb" style="padding:8px 0"><span class="rk" style="color:${i === 0 ? GREEN : INK}">${i + 1}</span>${i === 0 ? `<span class="av" style="width:36px;height:36px;font-size:12px;background:${GREEN};color:#14200a">${esc(x.m.me ? 'YOU' : initials(x.m.name))}</span>` : `<span class="av" style="width:36px;height:36px;font-size:12px">${esc(x.m.me ? 'YOU' : initials(x.m.name))}</span>`}<b style="flex:1;font-size:14px">${esc(x.m.me ? 'You' : x.m.name)}</b>${led(clock(x.s.at), 3.2, x.m.me ? '#ffffff' : GREEN, null)}</div>`).join('')}</div>
+    <div style="margin-top:-8px">${tl.up.map((x, i) => `<div class="lb" style="padding:8px 0"><span class="rk" style="color:${i === 0 ? GREEN : INK}">${i + 1}</span>${i === 0 ? `<span class="av" style="width:36px;height:36px;font-size:12px;background:${GREEN};color:#14200a">${esc(x.m.me ? 'YOU' : initials(x.m.name))}</span>` : `<span class="av" style="width:36px;height:36px;font-size:12px">${esc(x.m.me ? 'YOU' : initials(x.m.name))}</span>`}<b style="flex:1;font-size:14px">${esc(x.m.me ? 'You' : x.m.name)}</b>${led(clock(x.s.at), 1.9, x.m.me ? '#ffffff' : GREEN, null)}</div>`).join('')}</div>
     ${asleep.length ? `<span class="lab">STILL ASLEEP · ${asleep.length}</span><div style="margin-top:-8px">${asleep.map(x => { const st = x.s.st, pk = ui.poked[c.occ + '|' + x.m.key]; const sub = st === 'rest' ? 'Resting' : st === 'snz' ? 'Snoozing · ' + Math.max(0, MAX_SNOOZE - num(x.s.n)) + ' left' : st === 'missed' ? 'Missed it' : 'Hasn’t moved'; return `<div class="lb" style="padding:8px 0">${av(x.m, 36)}<div class="col" style="gap:2px;flex:1"><b style="font-size:14px">${esc(x.m.name)}</b><small style="font-size:12px;font-weight:500;color:${st === 'snz' ? AMBER : DIM}">${sub}</small></div>${st === 'rest' ? '' : `<button class="pill poke" data-act="poke" data-v="${x.m.key}" ${pk && Date.now() - pk < 15000 ? 'disabled' : ''}>${pk && Date.now() - pk < 15000 ? 'Poked' : 'Poke'}</button>`}</div>`; }).join('')}</div>` : ''}
     <div class="grow"></div>
     <button class="btn outline" data-act="home">Back to team</button>
@@ -790,8 +814,16 @@ function vSheet() {
       <div class="sw-row" style="flex-wrap:wrap;gap:10px 0">${TEAMC.map((c, i) => `<button class="sw ${col === i ? 'on' : ''}" data-act="etcolor" data-v="${i}" style="width:25%;justify-content:center"><i style="background:${c}"></i>${col === i ? ic('check', 18, inkOn(c), 3) : ''}</button>`).join('')}</div>
       <button class="btn white" data-act="saveTeam" ${clean(nm, 30) ? '' : 'disabled'} data-need="etname">Save</button>
       <button style="font-size:14px;font-weight:700;color:var(--mute)" data-act="close">Cancel</button>`;
+  } else if (s.type === 'avatar') {
+    const c = MEC[S.color] || GREEN;
+    body = `<b style="font-size:22px;font-weight:800">Profile picture</b>
+      <div style="display:flex;justify-content:center">${okPhoto(S.photo) ? pimg(S.photo, 104) : `<span class="badge" style="width:104px;height:104px;background:${c};color:${inkOn(c)};font-size:42px">${esc(initials(S.name))}</span>`}</div>
+      <label class="btn white" style="cursor:pointer">${ic('plus', 16, 'currentColor', 2.8)}${okPhoto(S.photo) ? 'Choose a different photo' : 'Choose a photo'}<input type="file" accept="image/*" id="photoIn" style="display:none"></label>
+      ${okPhoto(S.photo) ? '<button class="btn outline" data-act="rmPhoto">Use initials instead</button>' : `<span class="lab">COLOR</span>${swatches('acolor', MEC, S.color)}`}
+      <button style="font-size:14px;font-weight:700;color:var(--mute)" data-act="close">Done</button>`;
   } else if (s.type === 'sound') {
-    body = `<b style="font-size:22px;font-weight:800">Alarm sound</b><div class="list">${SOUNDS.map((n, i) => `<button class="li" style="width:100%;text-align:left" data-act="pickSound" data-v="${i}"><div class="nm"><b>${n}</b></div>${S.sound === i ? ic('check', 18, GREEN, 3) : ''}</button>`).join('')}</div><button class="btn white" data-act="close">Done</button>`;
+    const curS = s.alarm ? SOUNDS.indexOf(ui.draft.sound || 'Stadium horn') : S.sound;
+    body = `<b style="font-size:22px;font-weight:800">${s.alarm ? 'Team alarm sound' : 'Alarm sound'}</b><div class="list">${SOUNDS.map((n, i) => `<button class="li" style="width:100%;text-align:left" data-act="pickSound" data-v="${i}"><div class="nm"><b>${n}</b></div>${curS === i ? ic('check', 18, GREEN, 3) : ''}</button>`).join('')}</div><button class="btn white" data-act="close">Done</button>`;
   } else if (s.type === 'confirm') {
     body = `<b style="font-size:22px;font-weight:800">${esc(s.title)}</b><p class="lede" style="color:var(--mute)">${esc(s.text)}</p><button class="btn red" style="background:${RED}" data-act="${s.act}" data-v="${esc(s.v || '')}">${esc(s.yes)}</button><button style="font-size:14px;font-weight:700;color:var(--mute)" data-act="close">Cancel</button>`;
   }
@@ -866,7 +898,7 @@ const ACT = {
   startCreate: () => { ui.intent = 'create'; ui.form = {}; go('create'); },
   startJoin: () => { ui.intent = 'join'; ui.codeErr = ''; go('join'); },
   pcolor: v => { ui.form.color = +v; render(true); },
-  setupNext: () => { const name = clean(ui.form.name ?? S.name, 24); if (!name) return; S.name = name; S.color = ui.form.color ?? S.color; save();
+  setupNext: () => { const name = clean(ui.form.name ?? S.name, 24); if (!name) return; S.name = name; S.phone = clean(ui.form.phone ?? S.phone, 20); S.email = clean(ui.form.email ?? S.email, 60); save();
     if (ui.editProfile) { ui.editProfile = false; publishMe(); back(); toast('Profile saved'); return; }
     go(ui.intent === 'join' || JOIN ? 'join' : 'create'); },
   tcolor: v => { ui.form.tcolor = +v; render(true); },
@@ -894,12 +926,16 @@ const ACT = {
   openAlarm: v => { ui.alarmId = v; go('alarm'); },
   newAlarm: () => { const d = new Date(); ui.draft = { id: null, hh: 6, mm: 0, days: [0, 1, 1, 1, 1, 1, 0], check: 'swipe', name: '', place: '' }; go('newAlarm'); },
   editAlarm: v => { const al = (activeTeam().alarms || []).find(a => a.id === v); if (!al) return; ui.draft = { ...al, days: (al.days || [0, 0, 0, 0, 0, 0, 0]).slice() }; go('newAlarm'); },
+  tfield: v => { ui.draft.f = v; render(true); },
+  alarmSound: () => { ui.sheet = { type: 'sound', alarm: true }; render(true); },
+  checkCycle: () => { ui.draft.check = ui.draft.check === 'shake' ? 'swipe' : 'shake'; render(true); },
+  snzToggle: () => { ui.draft.snooze = ui.draft.snooze === false; render(true); },
   ampm: v => { const d = ui.draft; if (v === 'am' && d.hh >= 12) d.hh -= 12; if (v === 'pm' && d.hh < 12) d.hh += 12; render(true); },
   day: v => { ui.draft.days[+v] = ui.draft.days[+v] ? 0 : 1; render(true); },
   check: v => { ui.draft.check = v; render(true); },
   saveAlarm: () => {
     const team = activeTeam(), t = S.own[team.code], d = ui.draft; if (!t || !clean(d.name, 30)) return;
-    const al = { id: d.id || 'a' + uid(), name: clean(d.name, 30), place: clean(d.place, 30), hh: d.hh, mm: d.mm, days: d.days.slice(), check: d.check, created: d.created || Date.now() };
+    const al = { id: d.id || 'a' + uid(), name: clean(d.name, 30), place: clean(d.place, 30), hh: d.hh, mm: d.mm, days: d.days.slice(), check: d.check, sound: d.sound || 'Stadium horn', snooze: d.snooze !== false, created: d.created || Date.now() };
     if (!al.days.some(Boolean)) { const now = new Date(), x = new Date(); x.setHours(al.hh, al.mm, 0, 0); if (x.getTime() <= now.getTime()) x.setDate(x.getDate() + 1); al.date = dkey(x); }
     t.alarms = (t.alarms || []).filter(a => a.id !== al.id).concat(al); publishTeam(team.code);
     const wasNew = !d.id; ui.draft = null; home(); toast(wasNew ? 'Alarm set for the team' : 'Alarm updated');
@@ -931,12 +967,15 @@ const ACT = {
   shareInvite: () => { const t = activeTeam(), url = inviteUrl(t.code); if (navigator.share) navigator.share({ title: 'Roll Call', text: 'Join ' + t.name + ' on Roll Call. Code ' + t.code, url }).catch(() => {}); else { try { navigator.clipboard.writeText(url); } catch (e) {} toast('Invite link copied'); } },
   notif: () => { S.notif = !S.notif; save(); if (S.notif && 'Notification' in window && Notification.permission === 'default') try { Notification.requestPermission(); } catch (e) {} render(true); },
   soundSheet: () => { ui.sheet = { type: 'sound' }; render(true); },
-  pickSound: v => { S.sound = +v; save(); unlock(); play(SOUNDS[S.sound]); render(true); },
+  avatarSheet: () => { ui.sheet = { type: 'avatar' }; render(true); },
+  acolor: v => { S.color = +v; publishMe(); render(true); },
+  rmPhoto: () => { S.photo = ''; publishMe(); render(true); },
+  pickSound: v => { if (ui.sheet && ui.sheet.alarm) ui.draft.sound = SOUNDS[+v]; else { S.sound = +v; save(); } unlock(); play(SOUNDS[+v]); render(true); },
   editProfile: () => { ui.editProfile = true; ui.form = {}; go('setup'); },
   askSignout: () => { ui.sheet = { type: 'confirm', title: 'Sign out?', text: 'This clears Roll Call from this phone. Teams you lead stop updating.', yes: 'Sign out', act: 'signout' }; render(true); },
   signout: () => { for (const m of S.teams) pub(`${NS}/m/${m.code}/${S.key}`, null); ls.del(STORE); setTimeout(() => location.replace(location.pathname), 400); },
   snooze: () => {
-    const c = ui.ctx; if (!c) return; const r = (S.ring[c.code] || (S.ring[c.code] = {})), prev = r[c.occ], n = (prev ? num(prev.n) : 0) + 1; if (n > MAX_SNOOZE) return;
+    const c = ui.ctx; if (!c || c.al.snooze === false) return; const r = (S.ring[c.code] || (S.ring[c.code] = {})), prev = r[c.occ], n = (prev ? num(prev.n) : 0) + 1; if (n > MAX_SNOOZE) return;
     r[c.occ] = { st: 'snz', until: Date.now() + (c.test ? TEST_SNOOZE : SNOOZE_MS), n, t: c.t }; publishMe(); ui.ctx = null; home();
   },
   poke: v => {
@@ -960,6 +999,13 @@ $app.addEventListener('input', e => {
   if (k === 'aname') ui.draft.name = v; else if (k === 'aplace') ui.draft.place = v; else ui.form[k] = v;
   $app.querySelectorAll('[data-need]').forEach(b => { if (!b.dataset.need.split(',').includes(k)) return; b.disabled = !b.dataset.need.split(',').every(n => n === 'code' ? ui.code.length === 6 : !!clean(($app.querySelector(`[data-in="${n}"]`) || {}).value, 30)); });
 });
+$app.addEventListener('change', e => {
+  if (e.target.id !== 'photoIn' || !e.target.files || !e.target.files[0]) return;
+  const img = new Image(), url = URL.createObjectURL(e.target.files[0]);
+  img.onload = () => { const n = 160, cv = document.createElement('canvas'); cv.width = cv.height = n; const k = Math.min(img.width, img.height); cv.getContext('2d').drawImage(img, (img.width - k) / 2, (img.height - k) / 2, k, k, 0, 0, n, n); URL.revokeObjectURL(url); S.photo = cv.toDataURL('image/jpeg', 0.8); publishMe(); render(true); toast('Picture updated'); };
+  img.onerror = () => toast('Couldn’t read that image');
+  img.src = url;
+});
 $app.addEventListener('focusin', e => { if (e.target.dataset && e.target.dataset.in && e.target.dataset.in !== 'time') ui.typing = true; });
 $app.addEventListener('focusout', () => { ui.typing = false; setTimeout(() => render(true), 0); });
 $app.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset && e.target.dataset.in) { e.target.blur(); if (e.target.dataset.in === 'code') ACT.joinTeam(); } });
@@ -968,8 +1014,13 @@ $app.addEventListener('scroll', e => {
   if (i !== ui.carIdx) { ui.carIdx = i; const dots = document.querySelectorAll('#cardots i'); dots.forEach((d, j) => d.classList.toggle('on', j === i)); ui.last = ''; }
 }, true);
 // Swipe slider, hold to charge, long-press for a test ring
-let holdT = null;
+let holdT = null, repT = null;
+function stepTime(dir) { const d = ui.draft; if (!d) return; const k = dir === 'up' ? 1 : -1;
+  if ((d.f || 'h') === 'h') { const pm = d.hh >= 12; let h = (d.hh % 12) + k; h = (h + 12) % 12; d.hh = h + (pm ? 12 : 0); } else d.mm = (d.mm + k + 60) % 60;
+  render(true); }
 $app.addEventListener('pointerdown', e => {
+  const rp = e.target.closest('[data-rep]');
+  if (rp) { const dir = rp.dataset.rep; stepTime(dir); clearInterval(repT); repT = setTimeout(() => { repT = setInterval(() => stepTime(dir), 90); }, 420); return; }
   const knob = e.target.closest('#knob');
   if (knob) { const sw = document.getElementById('swipe'); drag = { x0: e.clientX, max: sw.clientWidth - 68, knob, fill: document.getElementById('swfill'), dx: 0 }; knob.setPointerCapture(e.pointerId); return; }
   if (e.target.closest('#hold')) { ui.holding = true; e.target.closest('#hold').classList.add('on'); return; }
@@ -981,7 +1032,7 @@ $app.addEventListener('pointermove', e => {
   drag.knob.style.transform = `translateX(${drag.dx}px)`; drag.fill.style.width = (drag.dx + 68) + 'px';
 });
 const endPointer = () => {
-  clearTimeout(holdT);
+  clearTimeout(holdT); clearTimeout(repT); clearInterval(repT);
   if (ui.holding) { ui.holding = false; const h = document.getElementById('hold'); if (h) h.classList.remove('on'); }
   if (!drag) return; const d = drag; drag = null;
   if (d.dx >= d.max * 0.9) { d.knob.style.transform = `translateX(${d.max}px)`; ui.last = ''; completeSwipe(); }
@@ -995,7 +1046,7 @@ function tick() {
   if (!S.onboarded) return;
   const r = ringingNow();
   if (r && !['ring', 'check'].includes(ui.screen)) { ui.ctx = r; ui.sheet = null; ui.hist = []; ui.screen = 'ring'; window.scrollTo(0, 0); notify('Roll Call', r.al.name + ' — time to get up'); }
-  if (r && ['ring', 'check'].includes(ui.screen)) { ui.ctx = r; if (Date.now() - lastBeep > 2200) { lastBeep = Date.now(); play(SOUNDS[S.sound]); buzz([300, 120, 300]); } }
+  if (r && ['ring', 'check'].includes(ui.screen)) { ui.ctx = r; if (Date.now() - lastBeep > 2200) { lastBeep = Date.now(); play(r.al.sound || SOUNDS[S.sound]); buzz([300, 120, 300]); } }
   if (!r && ['ring', 'check'].includes(ui.screen) && !drag) { ui.ctx = null; home(); }
   if (ui.screen === 'up' && ui.upCtx && !ui.allSeen[ui.upCtx.occ]) { const tl = tally(ui.upCtx.code, ui.upCtx); if (tl.active.length && tl.up.length === tl.active.length) { ui.allSeen[ui.upCtx.occ] = true; S.badges.full = true; save(); go('allup', { replace: true }); buzz([80, 60, 80]); } }
 }
