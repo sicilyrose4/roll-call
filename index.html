@@ -700,9 +700,8 @@ function vProfile() {
   return `<div class="scr" style="gap:16px">
     ${hdr('Profile')}
     <div class="col" style="align-items:center;gap:10px">
-      <button data-act="avatarSheet" aria-label="Edit picture" style="position:relative;display:flex">${okPhoto(S.photo) ? pimg(S.photo, 96) : `<span class="badge" style="width:96px;height:96px;background:${c};color:${inkOn(c)};font-size:38px">${esc(initials(S.name))}</span>`}<span style="position:absolute;right:-26px;top:-4px">${ic('pen', 22, INK, 2.2)}</span></button>
+      <button data-act="avatarSheet" aria-label="Edit picture" style="position:relative;display:flex">${okPhoto(S.photo) ? pimg(S.photo, 96) : `<span class="badge" style="width:96px;height:96px;background:${c};color:${inkOn(c)};font-size:38px">${esc(initials(S.name))}</span>`}<span style="position:absolute;right:-4px;top:0;display:flex;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))">${ic('pen', 24, INK, 2.4)}</span></button>
       <b style="font-size:26px;font-weight:800">${esc(S.name)}</b>
-      ${titleChip() === 'NEW MEMBER' ? '' : `<span class="chip" style="color:${GREEN}">${esc(titleChip())}</span>`}
     </div>
     <div class="row" style="gap:10px">${[[String(st.ups), 'WAKE-UPS'], [st.avg, 'AVG TO RISE'], [String(st.snz), 'SNOOZES']].map(([v, l]) => `<div class="card col" style="flex:1;align-items:center;gap:10px;padding:16px 0 14px">${led(v, 3.4)}<span style="font-size:9px;font-weight:700;letter-spacing:.1em;color:var(--dim)">${l}</span></div>`).join('')}</div>
     <span class="lab">BADGES · ${got} OF 4</span>
