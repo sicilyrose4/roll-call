@@ -447,8 +447,7 @@ function vSetup() {
     ${ui.editProfile ? hdr('Edit profile') : stepHdr('STEP 1 OF 2')}
     <div class="col"><h1 class="h1">${ui.editProfile ? 'Your name and color' : 'Set up your profile'}</h1><p class="lede">Your team sees this name and color when you wake up.</p></div>
     <div class="col" style="align-items:center;gap:12px">
-      <div style="position:relative;width:150px;height:150px;display:flex;align-items:center;justify-content:center">${burst(150, 60, 40, () => c, .9, 2.4)}<span class="badge" style="width:104px;height:104px;background:${c};color:${inkOn(c)};font-size:42px">${esc(clean(name, 30) ? initials(name) : '?')}</span></div>
-      <span class="chip" style="color:${GREEN}">${ui.editProfile ? esc(titleChip()) : 'NEW MEMBER'}</span>
+      <div style="position:relative;display:flex;align-items:center;justify-content:center"><span class="badge" style="width:104px;height:104px;background:${c};color:${inkOn(c)};font-size:42px">${esc(clean(name, 30) ? initials(name) : '?')}</span></div>
     </div>
     <span class="lab">NAME</span>
     <input class="input" data-in="name" value="${esc(name)}" placeholder="Your first name" maxlength="24" autocapitalize="words" autocomplete="given-name" enterkeyhint="done">
@@ -677,18 +676,18 @@ function vProfile() {
   return `<div class="scr" style="gap:16px">
     ${hdr('Profile')}
     <div class="col" style="align-items:center;gap:10px">
-      <div style="position:relative;width:130px;height:130px;display:flex;align-items:center;justify-content:center">${burst(130, 52, 40, () => c, .8, 2.2)}<span class="badge" style="width:90px;height:90px;background:${c};color:${inkOn(c)};font-size:36px">${esc(initials(S.name))}</span></div>
+      <button data-act="editProfile" aria-label="Edit profile" style="position:relative;display:flex"><span class="badge" style="width:96px;height:96px;background:${c};color:${inkOn(c)};font-size:38px">${esc(initials(S.name))}</span><span class="badge" style="position:absolute;right:-2px;bottom:-2px;width:32px;height:32px;background:#2a2a2a;box-shadow:0 0 0 3px var(--bg)">${ic('pen', 14, INK, 2.4)}</span></button>
       <b style="font-size:26px;font-weight:800">${esc(S.name)}</b>
-      <span class="chip" style="color:${GREEN}">${esc(titleChip())}</span>
+      ${titleChip() === 'NEW MEMBER' ? '' : `<span class="chip" style="color:${GREEN}">${esc(titleChip())}</span>`}
     </div>
     <div class="row" style="gap:10px">${[[String(st.ups), 'WAKE-UPS'], [st.avg, 'AVG TO RISE'], [String(st.snz), 'SNOOZES']].map(([v, l]) => `<div class="card col" style="flex:1;align-items:center;gap:10px;padding:16px 0 14px">${led(v, 3.4)}<span style="font-size:9px;font-weight:700;letter-spacing:.1em;color:var(--dim)">${l}</span></div>`).join('')}</div>
     <span class="lab">BADGES · ${got} OF 4</span>
     <div class="row sb">${badges.map(([n, i, col, bg, on]) => `<div class="col" style="align-items:center;gap:8px;width:72px"><span class="badge" style="width:56px;height:56px;background:${on ? bg : '#1f1f1f'};${on ? '' : 'border:1.5px dashed #3a3a3a'}">${ic(on ? i : 'lock', 24, on ? col : '#5a5a5a', 2)}</span><span style="font-size:11px;font-weight:600;color:${on ? MUTE : DIM}">${n}</span></div>`).join('')}</div>
     <span class="lab">SETTINGS</span>
     <div class="list">
+      <button class="li" style="width:100%;text-align:left" data-act="editProfile"><div class="nm"><b>Edit profile</b></div>${ic('chev', 16, DIM)}</button>
       <button class="li" style="width:100%;text-align:left" data-act="notif"><div class="nm"><b>Notifications</b></div><span class="toggle ${S.notif ? 'on' : ''}"><i></i></span></button>
       <button class="li" style="width:100%;text-align:left" data-act="soundSheet"><div class="nm"><b>Alarm sound</b></div><span class="small">${SOUNDS[S.sound]}</span>${ic('chev', 16, DIM)}</button>
-      <button class="li" style="width:100%;text-align:left" data-act="editProfile"><div class="nm"><b>Edit name & color</b></div>${ic('chev', 16, DIM)}</button>
       <button class="li" style="width:100%;text-align:left" data-act="askSignout"><div class="nm"><b style="color:${RED}">Sign out</b></div></button>
     </div>
   </div>`;
@@ -750,7 +749,7 @@ function vAllUp() {
   const total = (onTime ? 50 : 0) + (noSnz ? 20 : 0) + 30, streak = Math.max(1, teamStreak(c.code) + 1);
   const line = (l, v, dim) => `<div class="row sb"><span style="font-size:14px;font-weight:600;color:${dim ? DIM : MUTE}">${l}</span><b style="font-size:14px;color:${dim ? DIM : INK}">${v}</b></div>`;
   return `<div class="scr center" style="gap:14px">
-    <div style="position:relative;width:200px;height:200px;display:flex;align-items:center;justify-content:center">${burst(200, 66, 48, () => GREEN, 2, 3)}${led(clock(last), 4.6)}</div>
+    <div style="padding:24px 0 8px">${led(clock(last), 6, GREEN)}</div>
     <h1 class="caps">EVERYONE’S UP</h1>
     <p class="lede" style="font-size:13px">All ${tl.up.length} up by ${clock(last)} ${apm(new Date(last).getHours())}. Nice work${team ? ', ' + esc(team.name.split(' ')[0]) : ''}.</p>
     <div class="row" style="gap:0">${tl.up.slice(0, 8).map((x, i) => `<span style="margin-left:${i ? -8 : 0}px">${rav(x.m, 'up', 38)}</span>`).join('')}</div>
