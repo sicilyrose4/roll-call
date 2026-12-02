@@ -18,7 +18,7 @@ html,body{margin:0;background:#0d0d0d;color:var(--ink);font-family:Montserrat,sy
 button{font-family:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 input{font-family:inherit}
 #app{max-width:430px;min-height:100vh;min-height:100dvh;margin:0 auto;background:var(--bg);position:relative;overflow-x:hidden}
-.scr{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:18px;padding:calc(env(safe-area-inset-top) + 52px) 24px calc(env(safe-area-inset-bottom) + 28px)}
+.scr{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:24px;padding:calc(env(safe-area-inset-top) + 60px) 24px calc(env(safe-area-inset-bottom) + 36px)}
 .scr.center{align-items:center;text-align:center}
 .grow{flex:1 1 auto}
 .row{display:flex;align-items:center;gap:12px}
@@ -28,8 +28,9 @@ input{font-family:inherit}
 .caps{font-size:32px;font-weight:800;letter-spacing:.06em;margin:0}
 .lede{margin:0;color:#808080;font-size:14px;font-weight:500;line-height:1.45}
 .lab{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--mute)}
+.scr>.lab{margin:10px 0 -12px}
 .small{font-size:12px;font-weight:600;color:var(--dim)}
-.card{background:var(--card);border-radius:14px;padding:16px}
+.card{background:var(--card);border-radius:16px;padding:20px}
 .hdr{display:flex;align-items:center;gap:12px;min-height:40px}
 .hdr .t{flex:1;font-size:20px;font-weight:700}
 .hdr .stepl{flex:1;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--mute)}
@@ -64,8 +65,8 @@ input{font-family:inherit}
 .sw i{width:44px;height:44px;border-radius:50%;display:block;transition:all .15s}
 .sw.on i{width:34px;height:34px;box-shadow:0 0 0 5px var(--bg),0 0 0 7px var(--ink)}
 .sw svg{position:absolute}
-.list{background:var(--card);border-radius:14px;padding:2px 16px}
-.li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #262626}
+.list{background:var(--card);border-radius:16px;padding:4px 18px}
+.li{display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid #262626}
 .li:last-child{border-bottom:0}
 .li .nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .li .nm b{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -74,7 +75,7 @@ input{font-family:inherit}
 @keyframes tin{from{opacity:0;transform:translate(-50%,-8px)}}
 .dim{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:40;animation:fin .2s}
 @keyframes fin{from{opacity:0}}
-.sheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:430px;background:var(--card);border-radius:28px 28px 0 0;z-index:50;padding:12px 24px calc(env(safe-area-inset-bottom) + 28px);display:flex;flex-direction:column;gap:16px;animation:sup .25s ease;max-height:92vh;overflow:auto}
+.sheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:430px;background:var(--card);border-radius:28px 28px 0 0;z-index:50;padding:14px 24px calc(env(safe-area-inset-bottom) + 32px);display:flex;flex-direction:column;gap:20px;animation:sup .25s ease;max-height:92vh;overflow:auto}
 @keyframes sup{from{transform:translate(-50%,40px);opacity:.4}}
 .handle{width:40px;height:5px;border-radius:3px;background:#3a3a3a;margin:0 auto}
 /* home */
@@ -82,7 +83,7 @@ input{font-family:inherit}
 .badge{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
 .car{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -24px;padding:0 24px;scroll-padding:0 24px}
 .car::-webkit-scrollbar{display:none}
-.acard{flex:0 0 100%;scroll-snap-align:start;background:var(--card);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;text-align:left}
+.acard{flex:0 0 100%;scroll-snap-align:start;background:var(--card);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px;text-align:left}
 .dots{display:flex;justify-content:center;gap:6px}
 .dots i{height:6px;width:6px;border-radius:3px;background:#3a3a3a;transition:all .2s}
 .dots i.on{width:18px;background:var(--acc)}
@@ -91,16 +92,16 @@ input{font-family:inherit}
 .wk{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:2px}.wk i{display:block;width:28px;height:3px;border-radius:2px;background:transparent;margin-bottom:-1px}.wk.on i{background:var(--acc)}
 .na{background:#1c1c1c linear-gradient(#1d1d1d,#1d1d1d) top/100% 298px no-repeat;font-family:Fustat,Montserrat,sans-serif}
 .na .hdr .t{font-family:Montserrat,sans-serif}
-.tp{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:36px 0 0;min-height:186px}
+.tp{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:40px 0 8px;min-height:186px}
 .tpd{position:relative;display:flex;flex-direction:column;gap:14px;padding:0}
 .chev{position:relative;width:44px;height:30px;display:flex;align-items:center;justify-content:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .apm{width:48px;height:33px;border-radius:14px;font-family:Fustat,sans-serif;font-size:14px;font-weight:700;border:1.5px solid #fff;color:#fff}
 .apm.on{background:#fff;color:#7a2b2b}
-.nabody{display:flex;flex-direction:column;flex:1;margin:0 -24px;padding:24px 24px 0;background:repeating-linear-gradient(180deg,rgba(255,255,255,.02) 0 1px,transparent 1px 6px)}
+.nabody{display:flex;flex-direction:column;flex:1;margin:0 -24px;padding:32px 24px 0;background:repeating-linear-gradient(180deg,rgba(255,255,255,.02) 0 1px,transparent 1px 6px)}
 .alab{font-size:11px;font-weight:700;color:#8f8f8f;letter-spacing:.02em;font-family:Fustat,sans-serif}
-.afield{height:52px;margin-top:10px;border-radius:12px;background:#252525;border:1.5px solid #2e2e2e;color:#fff;font-family:Fustat,sans-serif;font-size:16px;padding:0 18px;outline:none;width:100%}
+.afield{height:54px;margin-top:12px;border-radius:12px;background:#252525;border:1.5px solid #2e2e2e;color:#fff;font-family:Fustat,sans-serif;font-size:16px;padding:0 18px;outline:none;width:100%}
 .afield::placeholder{color:#8c8c8c}.afield:focus{border-color:#555}
-.arow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;border-bottom:1px solid #2e2e2e;width:100%;text-align:left}
+.arow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;border-bottom:1px solid #2e2e2e;width:100%;text-align:left}
 .arow:first-of-type{border-top:1px solid #2e2e2e}
 .aval{font-family:Fustat,sans-serif;font-size:16px;font-weight:600;color:#fff;text-align:right;background:none;border:0;outline:none;min-width:0;flex:1}
 .aval::placeholder{color:#6a6a6a}
@@ -110,8 +111,11 @@ input{font-family:inherit}
 .atog i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:10px;background:#8f8f8f;transition:all .2s}
 .atog.on{background:var(--acc)}.atog.on i{left:23px;background:#fff}
 .num{font-family:Montserrat,system-ui,sans-serif;font-weight:700;line-height:.86;letter-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap;display:block;flex:none}
+.rt{transform-box:view-box;animation:rpulse 1.4s ease-in-out infinite;animation-delay:calc(var(--i) * -0.06s);transition:stroke .6s ease calc(var(--i) * 12ms)}
+@keyframes rpulse{0%,100%{transform:scale(.62);opacity:.7}50%{transform:scale(1.14);opacity:1}}
+@media (prefers-reduced-motion:reduce){.rt{animation:none}}
 .tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
-.lb{display:flex;align-items:center;gap:12px;padding:8px 4px;border-bottom:1px solid #262626}
+.lb{display:flex;align-items:center;gap:14px;padding:14px 4px;border-bottom:1px solid #262626}
 .lb .rk{width:20px;text-align:center;font-size:16px;font-weight:800}
 .lb .st{display:flex;flex-direction:column;align-items:flex-end;gap:1px}
 .lb .st b{font-size:13px}.lb .st small{font-size:11px;font-weight:600;color:#8f8f8f}
@@ -511,7 +515,7 @@ function vJoin() {
 /* ================= Home ================= */
 function vHome() {
   const team = activeTeam();
-  if (!team) return `<div class="scr" style="gap:16px">
+  if (!team) return `<div class="scr" style="gap:22px">
     <div class="teamhdr"><img src="logo.svg" width="34" height="34" alt="" style="flex:none"><b style="font-size:17px;flex:1">Roll Call</b>${S.name ? meAv() : ''}</div>
     <div class="grow"></div>
     <div class="col" style="align-items:center;text-align:center;gap:16px">
@@ -541,7 +545,7 @@ function vHome() {
   });
   const board = weekBoard(code), tabs = ['First up', 'Streak', 'Fewest snoozes'];
   const sorted = board.slice().sort(ui.tab === 0 ? (a, b) => b.first - a.first || b.streak - a.streak : ui.tab === 1 ? (a, b) => b.streak - a.streak || b.first - a.first : (a, b) => a.snz - b.snz || b.ups - a.ups);
-  return `<div class="scr" style="gap:20px">
+  return `<div class="scr" style="gap:28px">
     <div class="teamhdr">
       <button class="row" data-act="teams" style="gap:10px;min-width:0;flex:1">${teamBadge(team)}<b style="font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(team.name)}</b>${ic('down', 14, INK, 2.6)}${lead ? '<span class="chip" style="color:var(--acc);height:20px;font-size:9px">LEADER</span>' : ''}</button>
       ${meAv()}
@@ -551,7 +555,7 @@ function vHome() {
       : `<div class="card col" style="gap:8px;padding:22px 18px"><span class="lab">NEXT ALARM</span><b style="font-size:18px">No alarms yet</b><span class="small">${lead ? 'Set the first one for your team.' : 'Your leader hasn’t set one yet. You’ll see it here.'}</span></div>`}
     ${lead ? `<button class="btn red" data-act="newAlarm" style="height:52px;border-radius:26px">${ic('plus', 18, 'currentColor', 2.8)}New team alarm</button>` : ''}
     ${weekStrip(code, lead)}
-    <div class="col" style="gap:12px;margin-top:6px">
+    <div class="col" style="gap:18px;margin-top:16px">
       <div class="col" style="gap:8px"><span style="font-size:12px;font-weight:700;letter-spacing:.14em">LEADERBOARD</span><i style="height:1px;background:#3a3a3a"></i></div>
       <div class="tabs">${tabs.map((t, i) => `<button class="pill ${i === ui.tab ? 'out' : 'gray'}" data-act="tab" data-v="${i}">${t}</button>`).join('')}</div>
       <div>${sorted.slice(0, 6).map((r, i) => {
@@ -573,13 +577,13 @@ function weekStrip(code, lead) {
     return `<button class="wk ${on ? 'on' : ''}" data-act="day7" data-v="${i}"><span style="font-size:11px;font-weight:700;letter-spacing:.06em;color:${on ? INK : MUTE}">${n}</span><b style="font-size:20px;font-weight:800;color:${on ? INK : past ? DIM : '#c8c8c8'}">${d.getDate()}</b><span style="height:18px;display:flex;align-items:center">${has ? ic('clock', 16, AMBER, 2.4) : ''}</span><i></i></button>`; }).join('');
   const rows = dayAls.map(a => { const ctx = { al: a, t: atOn(a, selD), occ: a.id + '@' + dkey(selD), code }, tl = tally(code, ctx), past = ctx.t + RING_WINDOW < Date.now();
     const cnt = past ? `${tl.up.length}/${tl.active.length}` : `${tl.ms.length - tl.rest.length}/${tl.ms.length}`;
-    return `<button class="row card" style="width:100%;text-align:left;gap:16px;padding:18px 18px" data-act="openAlarm" data-v="${a.id}"><span style="width:84px;display:flex;flex:none">${led(hm(a.hh, a.mm), 3.4)}</span><div class="col" style="gap:3px;flex:1;min-width:0"><b style="font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(a.name)}</b><span style="font-size:12px;font-weight:600;color:${DIM}">${apm(a.hh)}${a.place ? ' · ' + esc(a.place) : ''}</span></div><span style="font-size:13px;font-weight:700;color:${past ? GREEN : MUTE}">${cnt}</span></button>`; }).join('');
-  return `<div class="col" style="gap:12px;margin-top:6px">
+    return `<button class="row card" style="width:100%;text-align:left;gap:18px;padding:20px 20px" data-act="openAlarm" data-v="${a.id}"><span style="width:96px;display:flex;flex:none">${led(hm(a.hh, a.mm), 2.9)}</span><div class="col" style="gap:3px;flex:1;min-width:0"><b style="font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(a.name)}</b><span style="font-size:12px;font-weight:600;color:${DIM}">${apm(a.hh)}${a.place ? ' · ' + esc(a.place) : ''}</span></div><span style="font-size:13px;font-weight:700;color:${past ? GREEN : MUTE}">${cnt}</span></button>`; }).join('');
+  return `<div class="col" style="gap:18px;margin-top:16px">
     <div class="col" style="gap:8px"><span style="font-size:12px;font-weight:700;letter-spacing:.14em">THIS WEEK</span><i style="height:1px;background:#3a3a3a"></i></div>
     <div class="row" style="justify-content:space-between;gap:0;border-bottom:1px solid var(--line)">${cols}</div>
     <b style="font-size:16px;margin-top:6px">${DAYN[selD.getDay()]}, ${MON[selD.getMonth()]} ${selD.getDate()}</b>
     ${rows || `<span class="small">No alarms this day.</span>`}
-    ${lead ? `<button class="btn" style="height:56px;border-radius:16px;border:1.5px dashed #3a3a3a;color:var(--mute);font-size:14px" data-act="newAlarmDay" data-v="${sel}">${ic('plus', 16, 'currentColor', 2.6)}Add alarm</button>` : ''}
+    ${lead && rows ? `<button class="btn" style="height:56px;border-radius:16px;border:1.5px dashed #3a3a3a;color:var(--mute);font-size:14px" data-act="newAlarmDay" data-v="${sel}">${ic('plus', 16, 'currentColor', 2.6)}Add alarm</button>` : ''}
   </div>`;
 }
 
@@ -595,7 +599,7 @@ function vAlarm() {
   else if (approved) bottom = `<div class="banner">${ic('ticket', 18, AMBER, 2)}<span style="flex:1">Rest pass approved. You won’t ring for this one.</span></div>`;
   else if (mine && !declined) bottom = `<div class="banner">${ic('ticket', 18, AMBER, 2)}<span style="flex:1">Rest pass sent. Waiting on ${esc(team.leaderName || 'your leader')}.</span></div>`;
   else bottom = `${declined ? `<p class="small" style="text-align:center;margin:0;color:${RED}">Your rest pass was declined.</p>` : `<p style="text-align:center;margin:0;font-size:13px;font-weight:600;color:var(--mute)">Can’t make it?</p>`}<button class="btn outline" data-act="restSheet" ${passesLeft(code) ? '' : 'disabled'}>${ic('ticket', 18, AMBER, 2)}${passesLeft(code) ? 'Use a rest pass' : 'No rest passes left'}</button>`;
-  return `<div class="scr" style="gap:16px">
+  return `<div class="scr" style="gap:22px">
     ${hdr('Alarm')}
     <div class="card col" style="gap:12px;padding:18px">
       <div class="row sb"><span class="chip" style="color:var(--acc)">${esc(team.name.toUpperCase())}</span><span class="chip" style="color:var(--mute)">${o.t > Date.now() ? shortIn(o.t - Date.now()) : 'NOW'}</span></div>
@@ -604,7 +608,6 @@ function vAlarm() {
       <span style="font-size:12px;font-weight:600;color:var(--mute)">${esc(daysLabel(al.days))}${al.place ? ' · ' + esc(al.place) : ''} · set by ${esc(team.leaderName || 'leader')}</span>
       <span style="font-size:12px;font-weight:600;color:${GREEN}">+50 on time · +20 no snooze</span>
     </div>
-    <div class="row card" style="gap:14px;padding:14px 16px 14px 14px"><span class="av" style="width:46px;height:46px;border-radius:12px">${ic(al.check === 'shake' ? 'shake' : 'swipe', 22, AMBER, 2.2)}</span><div class="col" style="gap:3px;flex:1"><b style="font-size:15px">Wake-up check: ${al.check === 'shake' ? 'Shake' : 'Swipe'}</b><span class="small">${al.check === 'shake' ? 'Shake your phone to fill the ring and turn it off' : 'Swipe all the way to turn it off'}</span></div></div>
     ${reqs.length ? `<span class="lab">REST PASS REQUESTS</span><div class="list">${reqs.map(m => `<div class="li">${av(m, 36)}<div class="nm"><b>${esc(m.name)}</b><small>${esc(m.pass[o.occ].reason || 'Rest pass')}${m.pass[o.occ].note ? ' · ' + esc(clean(m.pass[o.occ].note, 60)) : ''}</small></div><button class="pill gray" data-act="pass" data-v="${m.key}|${o.occ}|no">Decline</button><button class="pill fill" data-act="pass" data-v="${m.key}|${o.occ}|ok">Approve</button></div>`).join('')}</div>` : ''}
     <span class="lab">GOING · ${tl.ms.length - tl.rest.length} READY · ${tl.rest.length} RESTING</span>
     <div class="grid">${tl.ms.map(x => `<div class="g">${rav(x.m, x.s.st === 'rest' ? 'rest' : null, 52)}<span style="color:${x.s.st === 'rest' ? DIM : 'inherit'}">${esc(x.m.me ? 'You' : x.m.name.split(' ')[0])}</span></div>`).join('')}</div>
@@ -627,12 +630,11 @@ function vNewAlarm() {
     <div class="nabody">
       <span class="alab" style="font-weight:600;font-size:12px;color:#8c8c8c">TITLE</span>
       <input class="afield" data-in="aname" value="${esc(d.name)}" placeholder="Alarm title" maxlength="30" autocapitalize="sentences" enterkeyhint="done">
-      <div style="height:22px"></div>
-      <div class="arow col" style="align-items:stretch;gap:12px;padding:14px 0 17px"><span class="alab">REPEAT</span>
+      <div style="height:32px"></div>
+      <div class="arow col" style="align-items:stretch;gap:14px;padding:18px 0 20px"><span class="alab">REPEAT</span>
         <div class="days">${D1.map((x, i) => `<button class="aday ${d.days[i] ? 'on' : ''}" data-act="day" data-v="${i}" aria-label="${DAYN[i]}">${x}</button>`).join('')}</div></div>
       ${row('WHERE', `<input class="aval" data-in="aplace" value="${esc(d.place)}" placeholder="Add place" maxlength="30" enterkeyhint="done">`)}
       ${row('SOUND', `<span class="aval">${esc(d.sound || 'Stadium horn')}&nbsp; ›</span>`, 'alarmSound')}
-      ${row('WAKE-UP CHECK', `<span class="aval">${d.check === 'shake' ? 'Shake' : 'Swipe'}&nbsp; ›</span>`, 'checkCycle')}
       ${row('LET PLAYERS SNOOZE', `<span class="atog ${d.snooze === false ? '' : 'on'}"><i></i></span>`, 'snzToggle')}
       <div class="grow" style="min-height:28px"></div>
       <button class="btn" style="height:55px;background:var(--acc);color:${inkOn(acc(team)) === '#ffffff' ? '#2a1f0a' : '#2a1f0a'};font-family:Fustat,Montserrat,sans-serif;font-size:16px;font-weight:700" data-act="saveAlarm" ${clean(d.name, 30) ? '' : 'disabled'} data-need="aname">${d.id ? 'Save alarm' : 'Send to team'}</button>
@@ -673,7 +675,7 @@ function vTeams() {
   return `<div class="scr">
     <div class="hdr"><button class="icon-btn" data-act="back" aria-label="Back" style="margin-left:-8px">${ic('back', 24, INK)}</button><span class="t">Teams</span>${meAv(38)}</div>
     <span class="lab">CURRENT TEAM</span>
-    <div class="card col" style="gap:14px;padding:16px 16px 8px">
+    <div class="card col" style="gap:18px;padding:20px 20px 10px">
       <div class="row">${teamBadge(team, 46)}<div class="col" style="gap:3px;flex:1;min-width:0"><b style="font-size:17px">${esc(team.name)}</b><span class="small" style="color:var(--mute)">${ms.length} members · ${lead ? (team.alarms || []).length + ' alarm' + ((team.alarms || []).length === 1 ? '' : 's') : 'Led by ' + esc(team.leaderName || 'leader')}</span></div>${lead ? `<button class="pill out" data-act="editTeam">${ic('pen', 12, 'currentColor', 2.6)}Edit</button>` : ''}</div>
       <i style="height:1px;background:var(--line)"></i>
       <div class="row sb"><span class="lab">MEMBERS · ${ms.length}</span>${lead ? `<button class="pill fill" data-act="invite">${ic('plus', 13, 'currentColor', 3)}Add people</button>` : ''}</div>
@@ -697,7 +699,7 @@ function vProfile() {
   const st = myStats(), c = MEC[S.color] || GREEN;
   const badges = [['Early Bird', 'star', AMBER, '#2e2a1c', S.badges.early], ['7 days', 'flame', RED, '#2e1c1c', S.badges.week], ['Full team', 'crown', GREEN, '#1f2a16', S.badges.full], ['Night owl', 'lock', '#5a5a5a', '#1f1f1f', false]];
   const got = badges.filter(b => b[4]).length;
-  return `<div class="scr" style="gap:16px">
+  return `<div class="scr" style="gap:22px">
     ${hdr('Profile')}
     <div class="col" style="align-items:center;gap:10px">
       <button data-act="avatarSheet" aria-label="Edit picture" style="position:relative;display:flex">${okPhoto(S.photo) ? pimg(S.photo, 96) : `<span class="badge" style="width:96px;height:96px;background:${c};color:${inkOn(c)};font-size:38px">${esc(initials(S.name))}</span>`}<span style="position:absolute;right:-4px;top:0;display:flex;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))">${ic('pen', 24, INK, 2.4)}</span></button>
@@ -722,32 +724,28 @@ function vRing() {
   const c = ui.ctx; if (!c) return vHome();
   const tl = tally(c.code, c), tot = tl.active.length, upN = tl.up.length, snzN = tl.snz.length, n = 92;
   const mine = (S.ring[c.code] || {})[c.occ], left = MAX_SNOOZE - num(mine && mine.n);
-  const ringCol = i => { const f = i / n; return f < upN / tot ? GREEN : f < (upN + snzN) / tot ? AMBER : '#494949'; };
-  return `<div class="scr center ringbg" style="gap:12px">
+  return `<div class="scr center ringbg" style="gap:12px" id="ringscr" data-occ="${esc(c.occ)}">
     <span style="font-size:16px;font-weight:700;letter-spacing:.16em;color:#c8c8c8;margin-top:16px">${HEADS[hash(c.occ) % HEADS.length]}</span>
-    <span style="font-size:16px;font-weight:500;color:#808080">${upN} of ${tot} up</span>
+    <span id="upcount" style="font-size:16px;font-weight:500;color:#808080">${upN} of ${tot} up</span>
     <div class="grow" style="min-height:10px"></div>
-    <div style="position:relative;width:340px;height:340px;max-width:88vw;max-height:88vw;display:flex;align-items:center;justify-content:center">${burst(340, 112, n, ringCol, 4, 3)}<div class="blink">${led(hm(c.al.hh, c.al.mm), 8.6)}</div></div>
+    <div style="position:relative;width:340px;height:340px;max-width:88vw;max-height:88vw;display:flex;align-items:center;justify-content:center">${pulseRing(340, 112, n, 4, 3)}${led(hm(c.al.hh, c.al.mm), 8.6)}</div>
     <span style="font-size:13px;font-weight:600;color:#9a9a9a">${esc(c.al.name)}${c.test ? ' · test' : ''}</span>
     <div class="grow" style="min-height:10px"></div>
     <div class="swipe" id="swipe" style="width:100%"><i class="fillbar" id="swfill" style="width:0"></i><div class="knob" id="knob">${ic('arrow', 22, '#2a1f0a', 2.6)}</div><span>Swipe — I’m up</span></div>
     ${c.al.snooze === false ? '' : `<button class="btn amber" style="height:68px;border-radius:34px;font-size:17px;font-weight:600" data-act="snooze" ${left > 0 ? '' : 'disabled'}>${left > 0 ? `Snooze · ${left} left` : 'No snoozes left'}</button>`}
   </div>`;
 }
-function vCheck() {
-  const c = ui.ctx; if (!c) return vHome();
-  const p = Math.min(100, Math.round(ui.power)), n = 56;
-  return `<div class="scr center" style="gap:14px">
-    <div class="row" style="width:100%;justify-content:center"><span class="chip" style="color:var(--mute)">WAKE-UP CHECK</span></div>
-    <div style="height:10px"></div>
-    <h1 class="caps">SHAKE TO WAKE</h1>
-    <p class="lede">Fill the ring to turn off the alarm</p>
-    <div style="height:12px"></div>
-    <div style="position:relative;width:300px;height:300px;display:flex;align-items:center;justify-content:center" id="power">${burst(300, 104, n, i => i < Math.round(n * p / 100) ? GREEN : '#3a3a3a', 2.6, 3.4)}<div style="width:180px;height:180px;border-radius:90px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px">${ic('shake', 60, INK, 1.8)}<div class="row" style="gap:3px;align-items:flex-end">${led(String(p), 3.4, GREEN)}<b style="font-size:14px;color:${GREEN}">%</b></div></div></div>
-    <div class="grow"></div>
-    <span class="small">${ui.motionOk ? 'No motion sensor? Hold the button instead.' : 'Can’t shake? Hold the button instead.'}</span>
-    <button class="btn outline hold ${ui.holding ? 'on' : ''}" id="hold">Hold to charge</button>
-  </div>`;
+function pulseRing(size, r1, n, scale, sw) {
+  const c = size / 2; let s = '';
+  for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2 - Math.PI / 2, r2 = r1 + LENS[i % LENS.length] * scale, x1 = c + Math.cos(a) * r1, y1 = c + Math.sin(a) * r1;
+    s += `<line class="rt" style="--i:${i};transform-origin:${x1.toFixed(1)}px ${y1.toFixed(1)}px" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${(c + Math.cos(a) * r2).toFixed(1)}" y2="${(c + Math.sin(a) * r2).toFixed(1)}" stroke="#494949" stroke-width="${sw}" stroke-linecap="round"/>`; }
+  return `<svg id="ringsvg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible">${s}</svg>`;
+}
+function patchRing() {
+  const c = ui.ctx, svg = document.getElementById('ringsvg'); if (!c || !svg) return;
+  const tl = tally(c.code, c), tot = tl.active.length || 1, upN = tl.up.length, snzN = tl.snz.length, lines = svg.querySelectorAll('line'), n = lines.length;
+  lines.forEach((l, i) => { const f = i / n, col = f < upN / tot ? GREEN : f < (upN + snzN) / tot ? AMBER : '#494949'; if (l.getAttribute('stroke') !== col) l.setAttribute('stroke', col); });
+  const u = document.getElementById('upcount'), t = `${upN} of ${tl.active.length} up`; if (u && u.textContent !== t) u.textContent = t;
 }
 function vUp() {
   const c = ui.upCtx; if (!c) return vHome();
@@ -755,7 +753,7 @@ function vUp() {
   const onTime = mine.at - c.t <= 5 * 60e3, noSnz = !num(mine.n);
   const pts = [onTime ? '+50 on time' : '', noSnz ? '+20 no snooze' : ''].filter(Boolean).join(' · ') || 'Up is up. Points come with no snooze.';
   const asleep = tl.asleep.concat(tl.rest);
-  return `<div class="scr" style="gap:16px">
+  return `<div class="scr" style="gap:22px">
     <div class="col" style="align-items:center;gap:12px;margin-top:-6px"><h1 class="caps" style="font-size:34px">YOU’RE UP</h1>${led(clockS(mine.at || Date.now()), 2.6, '#bdbdbd', '#2a2a2a')}</div>
     <div class="row" style="background:#141414;border-radius:34px;padding:16px 20px 16px 26px;gap:22px;margin-top:8px">${led(String(me + 1), 4.4)}<div class="col" style="gap:4px"><b style="font-size:22px;font-weight:700">${ordinal(me + 1)} one up</b><span style="font-size:12px;font-weight:600;color:${GREEN}">${pts}</span></div></div>
     <span class="lab">UP · ${tl.up.length} OF ${tl.active.length}</span>
@@ -771,7 +769,7 @@ function vAllUp() {
   const mine = (S.ring[c.code] || {})[c.occ] || {}, onTime = mine.at - c.t <= 5 * 60e3, noSnz = !num(mine.n);
   const total = (onTime ? 50 : 0) + (noSnz ? 20 : 0) + 30, streak = Math.max(1, teamStreak(c.code) + 1);
   const line = (l, v, dim) => `<div class="row sb"><span style="font-size:14px;font-weight:600;color:${dim ? DIM : MUTE}">${l}</span><b style="font-size:14px;color:${dim ? DIM : INK}">${v}</b></div>`;
-  return `<div class="scr center" style="gap:14px">
+  return `<div class="scr center" style="gap:20px">
     <div style="padding:24px 0 8px">${led(clock(last), 6, GREEN)}</div>
     <h1 class="caps">EVERYONE’S UP</h1>
     <p class="lede" style="font-size:13px">All ${tl.up.length} up by ${clock(last)} ${apm(new Date(last).getHours())}. Nice work${team ? ', ' + esc(team.name.split(' ')[0]) : ''}.</p>
@@ -831,41 +829,27 @@ function vSheet() {
 
 /* ================= Render ================= */
 const $app = document.getElementById('app');
-const VIEWS = { setup: vSetup, create: vCreate, join: vJoin, home: vHome, alarm: vAlarm, newAlarm: vNewAlarm, invite: vInvite, teams: vTeams, profile: vProfile, ring: vRing, check: vCheck, up: vUp, allup: vAllUp };
+const VIEWS = { setup: vSetup, create: vCreate, join: vJoin, home: vHome, alarm: vAlarm, newAlarm: vNewAlarm, invite: vInvite, teams: vTeams, profile: vProfile, ring: vRing, up: vUp, allup: vAllUp };
 let drag = null;
 function render(force) {
   if (drag || (ui.typing && !force)) return;
   const team = activeTeam(), a = acc(team);
   document.documentElement.style.setProperty('--acc', a); document.documentElement.style.setProperty('--onacc', inkOn(a));
+  const rs = document.getElementById('ringscr');
+  if (ui.screen === 'ring' && ui.ctx && rs && rs.dataset.occ === ui.ctx.occ && !ui.sheet && !ui.toast && !force) { patchRing(); return; }
   let html = (VIEWS[ui.screen] || vHome)() + vSheet();
   if (ui.toast && Date.now() - ui.toastT < 3200) html += `<div class="toast" role="status">${esc(ui.toast)}</div>`; else ui.toast = '';
   if (html === ui.last) return;
   const car = document.getElementById('car'), carL = car ? car.scrollLeft : 0, sh = document.querySelector('.sheet'), shT = sh ? sh.scrollTop : 0;
   const fid = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.in, sel = fid ? [document.activeElement.selectionStart, document.activeElement.selectionEnd] : null;
   $app.innerHTML = html; ui.last = html;
+  if (ui.screen === 'ring') requestAnimationFrame(() => requestAnimationFrame(patchRing));
   const nc = document.getElementById('car'); if (nc) nc.scrollLeft = carL;
   const ns = document.querySelector('.sheet'); if (ns) ns.scrollTop = shT;
   if (fid) { const el = $app.querySelector(`[data-in="${fid}"]`); if (el) { el.focus({ preventScroll: true }); try { if (sel && el.type !== 'time') el.setSelectionRange(sel[0], sel[1]); } catch (e) {} } }
 }
 
 /* ================= Actions ================= */
-function startShake() {
-  ui.power = 0; ui.holding = false;
-  const D = window.DeviceMotionEvent;
-  if (D && typeof D.requestPermission === 'function') D.requestPermission().then(s => { ui.motionOk = s === 'granted'; }).catch(() => {});
-  else ui.motionOk = !!D;
-}
-let lastMag = null, lastPowerRender = 0;
-window.addEventListener('devicemotion', e => {
-  if (ui.screen !== 'check') return;
-  const a = e.accelerationIncludingGravity || e.acceleration; if (!a) return;
-  const mag = Math.sqrt((a.x || 0) ** 2 + (a.y || 0) ** 2 + (a.z || 0) ** 2);
-  if (lastMag != null) { const d = Math.abs(mag - lastMag); if (d > 2.2) { ui.power += Math.min(4, d * 0.35); ui.motionOk = true; } }
-  lastMag = mag;
-  if (ui.power >= 100) return finishUp();
-  if (Date.now() - lastPowerRender > 90) { lastPowerRender = Date.now(); render(); }
-});
-setInterval(() => { if (ui.screen === 'check' && ui.holding) { ui.power += 2.2; if (ui.power >= 100) finishUp(); else render(); } }, 60);
 function finishUp() {
   const c = ui.ctx; if (!c) return;
   const r = (S.ring[c.code] || (S.ring[c.code] = {}));
@@ -880,8 +864,7 @@ function finishUp() {
 }
 function completeSwipe() {
   const c = ui.ctx; if (!c) return;
-  if (c.al.check === 'shake') { startShake(); go('check', { replace: true }); }
-  else finishUp();
+  finishUp();
 }
 function triggerTest(alarmId) {
   const team = activeTeam(); if (!team) return;
@@ -927,14 +910,13 @@ const ACT = {
   editAlarm: v => { const al = (activeTeam().alarms || []).find(a => a.id === v); if (!al) return; ui.draft = { ...al, days: (al.days || [0, 0, 0, 0, 0, 0, 0]).slice() }; go('newAlarm'); },
   tfield: v => { ui.draft.f = v; render(true); },
   alarmSound: () => { ui.sheet = { type: 'sound', alarm: true }; render(true); },
-  checkCycle: () => { ui.draft.check = ui.draft.check === 'shake' ? 'swipe' : 'shake'; render(true); },
   snzToggle: () => { ui.draft.snooze = ui.draft.snooze === false; render(true); },
   ampm: v => { const d = ui.draft; if (v === 'am' && d.hh >= 12) d.hh -= 12; if (v === 'pm' && d.hh < 12) d.hh += 12; render(true); },
   day: v => { ui.draft.days[+v] = ui.draft.days[+v] ? 0 : 1; render(true); },
   check: v => { ui.draft.check = v; render(true); },
   saveAlarm: () => {
     const team = activeTeam(), t = S.own[team.code], d = ui.draft; if (!t || !clean(d.name, 30)) return;
-    const al = { id: d.id || 'a' + uid(), name: clean(d.name, 30), place: clean(d.place, 30), hh: d.hh, mm: d.mm, days: d.days.slice(), check: d.check, sound: d.sound || 'Stadium horn', snooze: d.snooze !== false, created: d.created || Date.now() };
+    const al = { id: d.id || 'a' + uid(), name: clean(d.name, 30), place: clean(d.place, 30), hh: d.hh, mm: d.mm, days: d.days.slice(), sound: d.sound || 'Stadium horn', snooze: d.snooze !== false, created: d.created || Date.now() };
     if (!al.days.some(Boolean)) { const now = new Date(), x = new Date(); x.setHours(al.hh, al.mm, 0, 0); if (x.getTime() <= now.getTime()) x.setDate(x.getDate() + 1); al.date = dkey(x); }
     t.alarms = (t.alarms || []).filter(a => a.id !== al.id).concat(al); publishTeam(team.code);
     const wasNew = !d.id; ui.draft = null; home(); toast(wasNew ? 'Alarm set for the team' : 'Alarm updated');
@@ -1022,7 +1004,6 @@ $app.addEventListener('pointerdown', e => {
   if (rp) { const dir = rp.dataset.rep; stepTime(dir); clearInterval(repT); repT = setTimeout(() => { repT = setInterval(() => stepTime(dir), 90); }, 420); return; }
   const knob = e.target.closest('#knob');
   if (knob) { const sw = document.getElementById('swipe'); drag = { x0: e.clientX, max: sw.clientWidth - 68, knob, fill: document.getElementById('swfill'), dx: 0 }; knob.setPointerCapture(e.pointerId); return; }
-  if (e.target.closest('#hold')) { ui.holding = true; e.target.closest('#hold').classList.add('on'); return; }
   const h = e.target.closest('[data-hold="test"]');
   if (h) { const id = h.dataset.v; holdT = setTimeout(() => { ui.held = true; triggerTest(id); }, 900); }
 });
@@ -1032,13 +1013,12 @@ $app.addEventListener('pointermove', e => {
 });
 const endPointer = () => {
   clearTimeout(holdT); clearTimeout(repT); clearInterval(repT);
-  if (ui.holding) { ui.holding = false; const h = document.getElementById('hold'); if (h) h.classList.remove('on'); }
   if (!drag) return; const d = drag; drag = null;
   if (d.dx >= d.max * 0.9) { d.knob.style.transform = `translateX(${d.max}px)`; ui.last = ''; completeSwipe(); }
   else { d.knob.style.transition = 'transform .25s'; d.knob.style.transform = 'translateX(0)'; d.fill.style.width = '0'; ui.last = ''; }
 };
 $app.addEventListener('pointerup', endPointer); $app.addEventListener('pointercancel', endPointer);
-$app.addEventListener('contextmenu', e => { if (e.target.closest('[data-hold]') || e.target.closest('#hold')) e.preventDefault(); });
+$app.addEventListener('contextmenu', e => { if (e.target.closest('[data-hold]')) e.preventDefault(); });
 
 /* ================= Tick ================= */
 function tick() {
