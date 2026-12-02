@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#161616">
+<title>Roll Call</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">
+<style>
+:root{--bg:#161616;--card:#1f1f1f;--card2:#262626;--line:#2c2c2c;--ink:#f2f2f2;--mute:#a3a3a3;--dim:#7a7a7a;--green:#8bc34a;--amber:#fad77c;--gray:#494949;--acc:#dc4a4a;--onacc:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#0d0d0d;color:var(--ink);font-family:Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+input{font-family:inherit}
+#app{max-width:430px;min-height:100vh;min-height:100dvh;margin:0 auto;background:var(--bg);position:relative;overflow-x:hidden}
+.scr{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:18px;padding:calc(env(safe-area-inset-top) + 52px) 24px calc(env(safe-area-inset-bottom) + 28px)}
+.scr.center{align-items:center;text-align:center}
+.grow{flex:1 1 auto}
+.row{display:flex;align-items:center;gap:12px}
+.col{display:flex;flex-direction:column;gap:8px}
+.sb{justify-content:space-between}
+.h1{margin:0;font-size:28px;font-weight:800;line-height:1.15}
+.caps{font-size:32px;font-weight:800;letter-spacing:.06em;margin:0}
+.lede{margin:0;color:#808080;font-size:14px;font-weight:500;line-height:1.45}
+.lab{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--mute)}
+.small{font-size:12px;font-weight:600;color:var(--dim)}
+.card{background:var(--card);border-radius:14px;padding:16px}
+.hdr{display:flex;align-items:center;gap:12px;min-height:40px}
+.hdr .t{flex:1;font-size:20px;font-weight:700}
+.hdr .stepl{flex:1;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--mute)}
+.icon-btn{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:20px;flex:none}
+.icon-btn.fill{background:var(--card)}
+.btn{height:56px;border-radius:28px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:700;width:100%;flex:none;transition:transform .1s,opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn.white{background:var(--ink);color:var(--bg)}
+.btn.red{background:var(--acc);color:var(--onacc)}
+.btn.amber{background:var(--amber);color:#2a1f0a}
+.btn.green{background:var(--green);color:#14200a}
+.btn.outline{border:1.5px solid #3a3a3a}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.pill{height:32px;padding:0 12px;border-radius:16px;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;flex:none;white-space:nowrap}
+.pill.out{border:1.5px solid var(--acc);color:var(--acc)}
+.pill.gray{border:1.5px solid #3a3a3a;color:var(--mute)}
+.pill.fill{background:var(--acc);color:var(--onacc)}
+.pill.poke{background:var(--gray);color:#e0e0e0;height:36px;padding:0 20px;border-radius:18px;font-size:14px}
+.pill.poke[disabled]{opacity:.45}
+.chip{display:inline-flex;align-items:center;height:22px;padding:0 10px;border-radius:11px;font-size:10px;font-weight:700;letter-spacing:.12em;border:1.5px solid currentColor;white-space:nowrap}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none;background:#2a2a2a;position:relative}
+.ring-av{border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;position:relative}
+.ring-av>i{position:absolute;inset:0;border-radius:50%;border:2.5px solid var(--rc)}
+.ring-av.dash>i{border-style:dashed}
+.ring-av>b{border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-weight:800}
+.input{height:56px;border-radius:14px;background:var(--card);border:1.5px solid #3a3a3a;color:var(--ink);font-size:18px;font-weight:700;padding:0 16px;width:100%;outline:none}
+.input:focus{border-color:var(--ink)}
+.input.sm{height:50px;font-size:15px;border-color:transparent}
+.input::placeholder{color:var(--dim);font-weight:500}
+.sw-row{display:flex;justify-content:space-between}
+.sw{width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;position:relative}
+.sw i{width:44px;height:44px;border-radius:50%;display:block;transition:all .15s}
+.sw.on i{width:34px;height:34px;box-shadow:0 0 0 5px var(--bg),0 0 0 7px var(--ink)}
+.sw svg{position:absolute}
+.list{background:var(--card);border-radius:14px;padding:2px 16px}
+.li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #262626}
+.li:last-child{border-bottom:0}
+.li .nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.li .nm b{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .nm small{font-size:11px;font-weight:600;color:var(--dim)}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translateX(-50%);background:#2e2e2e;color:var(--ink);font-size:13px;font-weight:700;padding:12px 18px;border-radius:24px;z-index:60;max-width:360px;width:max-content;box-shadow:0 8px 30px rgba(0,0,0,.5);animation:tin .25s ease}
+@keyframes tin{from{opacity:0;transform:translate(-50%,-8px)}}
+.dim{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:40;animation:fin .2s}
+@keyframes fin{from{opacity:0}}
+.sheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:430px;background:var(--card);border-radius:28px 28px 0 0;z-index:50;padding:12px 24px calc(env(safe-area-inset-bottom) + 28px);display:flex;flex-direction:column;gap:16px;animation:sup .25s ease;max-height:92vh;overflow:auto}
+@keyframes sup{from{transform:translate(-50%,40px);opacity:.4}}
+.handle{width:40px;height:5px;border-radius:3px;background:#3a3a3a;margin:0 auto}
+/* home */
+.teamhdr{display:flex;align-items:center;gap:10px}
+.badge{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.car{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -24px;padding:0 24px;scroll-padding:0 24px}
+.car::-webkit-scrollbar{display:none}
+.acard{flex:0 0 100%;scroll-snap-align:start;background:var(--card);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;text-align:left}
+.dots{display:flex;justify-content:center;gap:6px}
+.dots i{height:6px;width:6px;border-radius:3px;background:#3a3a3a;transition:all .2s}
+.dots i.on{width:18px;background:var(--acc)}
+.avs{display:flex;gap:3px}
+.avs .av{width:26px;height:26px;font-size:10px}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.lb{display:flex;align-items:center;gap:12px;padding:8px 4px;border-bottom:1px solid #262626}
+.lb .rk{width:20px;text-align:center;font-size:16px;font-weight:800}
+.lb .st{display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+.lb .st b{font-size:13px}.lb .st small{font-size:11px;font-weight:600;color:#8f8f8f}
+.banner{display:flex;align-items:center;gap:10px;background:#2e2a1c;color:var(--amber);border-radius:14px;padding:12px 14px;font-size:13px;font-weight:700}
+/* ring screen */
+.ringbg{background:#1d1d1d url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.2 0 0 0 -0.9'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.25'/></svg>")}
+.swipe{height:68px;border-radius:34px;background:#111111;position:relative;display:flex;align-items:center;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.swipe .knob{position:absolute;left:6px;top:6px;width:56px;height:56px;border-radius:28px;background:var(--green);display:flex;align-items:center;justify-content:center;z-index:2;touch-action:none}
+.swipe .fillbar{position:absolute;left:0;top:0;bottom:0;background:rgba(139,195,74,.14);border-radius:34px}
+.swipe span{padding-left:76px;color:var(--green);font-size:17px;font-weight:700}
+.hold{touch-action:none;user-select:none;-webkit-user-select:none}
+.hold.on{background:#2a2a2a}
+@keyframes blink{50%{opacity:.35}}
+.blink{animation:blink 1s steps(1) infinite}
+.codebox{position:relative;display:flex;justify-content:space-between}
+.codebox .cell{width:48px;height:60px;border-radius:12px;background:var(--card);border:1.5px solid #2c2c2c;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800}
+.codebox .cell.cur{border:2px solid var(--ink)}
+.codebox input{position:absolute;inset:0;opacity:0;font-size:16px;width:100%;caret-color:transparent}
+.days{display:flex;justify-content:space-between}
+.day{width:42px;height:42px;border-radius:21px;border:1.5px solid #3a3a3a;color:var(--mute);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.day.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.opt3{display:flex;gap:10px}
+.opt3 button{flex:1;background:var(--card);border-radius:14px;padding:14px 0;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;font-weight:700;border:2px solid transparent}
+.opt3 button.on{border-color:var(--acc);color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card))}
+.timebox{position:relative;background:var(--card);border-radius:14px;padding:18px 16px;display:flex;align-items:center;gap:10px}
+.timebox input{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:16px}
+.tb{background:#1a1a1a;border-radius:12px;height:76px;display:flex;align-items:center;justify-content:center}
+.seg{display:flex;flex-direction:column;gap:8px;flex:1;position:relative;z-index:2}
+.seg button{height:32px;border-radius:16px;border:1.5px solid #3a3a3a;font-size:13px;font-weight:700;color:var(--mute)}
+.seg button.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.toggle{width:46px;height:28px;border-radius:14px;background:#3a3a3a;position:relative;flex:none;transition:background .2s}
+.toggle i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:11px;background:#fff;transition:left .2s}
+.toggle.on{background:var(--green)}.toggle.on i{left:21px}
+.grid{display:flex;flex-wrap:wrap;gap:14px}
+.grid .g{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--mute);width:52px;text-align:center}
+@media (min-width:500px){#app{box-shadow:0 0 0 1px #222}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+(() => {
+/* ================= Constants ================= */
+const STORE = 'roll-call-v1', NS = 'rollcall-v1';
+const BROKERS = ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt'];
+const RING_WINDOW = 10 * 60e3, SNOOZE_MS = 5 * 60e3, TEST_SNOOZE = 20e3, MAX_SNOOZE = 2, PASSES = 3;
+const Q = new URLSearchParams(location.search);
+const JOIN = (Q.get('join') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+const GREEN = '#8bc34a', AMBER = '#fad77c', RED = '#dc4a4a', INK = '#f2f2f2', MUTE = '#a3a3a3', DIM = '#7a7a7a';
+const TEAMC = ['#dc4a4a', '#3d6cc9', '#2f9a62', '#e6d199', '#d9822b', '#8e4cbf', '#1f8f94', '#cc4a8a'];
+const MEC = ['#8bc34a', '#dc4a4a', '#3d6cc9', '#e6d199', '#fad77c', '#e07bb5'];
+const SOUNDS = ['Rise', 'Whistle', 'Buzzer', 'Chime'];
+const D1 = ['S', 'M', 'T', 'W', 'T', 'F', 'S'], DAYN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const FAKES = [
+  { key: 'f-maya', name: 'Maya K.', color: '#8bc34a', base: 15, jit: 150 },
+  { key: 'f-devon', name: 'Devon B.', color: '#3d6cc9', base: 35, jit: 170 },
+  { key: 'f-emma', name: 'Emma H.', color: '#e07bb5', base: 120, jit: 180, snz: true },
+  { key: 'f-jordan', name: 'Jordan L.', color: '#fad77c', base: 220, jit: 200, snz: true },
+  { key: 'f-priya', name: 'Priya S.', color: '#e6d199', base: 300, jit: 220 },
+  { key: 'f-theo', name: 'Theo P.', color: '#d9822b', base: 380, jit: 160, rest: true }
+];
+
+/* ================= Helpers ================= */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const clean = (v, n) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, n);
+const num = x => (typeof x === 'number' && isFinite(x) ? x : 0);
+const uid = () => Math.random().toString(36).slice(2, 10);
+const hash = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } h ^= h >>> 16; h = Math.imul(h, 2246822507); h ^= h >>> 13; h = Math.imul(h, 3266489909); h ^= h >>> 16; return h >>> 0; };
+const dkey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const dayStart = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; };
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const h12 = h => h % 12 || 12;
+const hm = (hh, mm) => h12(hh) + ':' + String(mm).padStart(2, '0');
+const apm = hh => (hh >= 12 ? 'PM' : 'AM');
+const clock = t => { const d = new Date(t); return hm(d.getHours(), d.getMinutes()); };
+const clockS = t => { const d = new Date(t); return clock(t) + ':' + String(d.getSeconds()).padStart(2, '0'); };
+const ordinal = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+const initials = n => { const w = clean(n, 40).replace(/[^A-Za-z0-9 ]/g, '').split(' ').filter(Boolean); return ((w[0] || '?')[0] + (w[1] ? w[1][0] : '')).toUpperCase(); };
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const lum = h => { const [r, g, b] = rgb(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+const inkOn = h => (lum(h) > .4 ? '#1c1c1c' : '#ffffff');
+const dateLabel = d => { const diff = Math.round((dayStart(d) - dayStart(new Date())) / 864e5); const md = MON[d.getMonth()] + ' ' + d.getDate(); return diff === 0 ? 'Today, ' + md : diff === 1 ? 'Tomorrow, ' + md : DAYN[d.getDay()].slice(0, 3) + ', ' + md; };
+const countdown = ms => { if (ms <= 0) return 'now'; const s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; if (h >= 48) return 'in ' + Math.floor(h / 24) + ' days'; return 'in ' + h + ':' + String(m).padStart(2, '0') + ':' + String(x).padStart(2, '0'); };
+const shortIn = ms => { const m = Math.max(0, Math.round(ms / 60e3)), h = Math.floor(m / 60); return h >= 48 ? 'IN ' + Math.floor(h / 24) + ' DAYS' : 'IN ' + h + 'H ' + (m % 60) + 'M'; };
+const daysLabel = days => { if (!days || !days.some(Boolean)) return 'One time'; const s = days.map((v, i) => v ? i : -1).filter(i => i >= 0).join(''); if (s === '12345') return 'Weekdays'; if (s === '0123456') return 'Every day'; if (s === '06') return 'Weekends'; return days.map((v, i) => v ? DAYN[i].slice(0, 3) : '').filter(Boolean).join(', '); };
+const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem(k); } catch (e) {} } };
+const makeCode = () => { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < 6; i++) s += A[Math.floor(Math.random() * A.length)]; return s; };
+
+/* ================= Icons, LED digits, burst ring ================= */
+const I = {
+  back: '<path d="M15 18l-6-6 6-6"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', chev: '<path d="M9 18l6-6-6-6"/>', down: '<path d="M6 9l6 6 6-6"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>', pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>', arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  shake: '<rect x="8" y="3" width="8" height="18" rx="2"/><path d="M4 8v8M20 8v8"/>', swipe: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  ticket: '<path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2z"/>', share: '<path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 14v6h14v-6"/>',
+  copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/>', qr: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2v2h-2zM18 14h2M14 18v2M18 18h2v2"/>',
+  star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>', flame: '<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5"/>',
+  crown: '<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/>', lock: '<rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/>',
+  check: '<path d="M5 12l5 5L19 7"/>', msg: '<path d="M4 5h16v11H8l-4 4z"/>', bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>', moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'
+};
+const ic = (n, size = 20, color = 'currentColor', sw = 2.4) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+const FONT = { '0': ['01110', '10001', '10011', '10101', '11001', '10001', '01110'], '1': ['00100', '01100', '00100', '00100', '00100', '00100', '01110'], '2': ['01110', '10001', '00001', '00010', '00100', '01000', '11111'], '3': ['11111', '00010', '00100', '00010', '00001', '10001', '01110'], '4': ['00010', '00110', '01010', '10010', '11111', '00010', '00010'], '5': ['11111', '10000', '11110', '00001', '00001', '10001', '01110'], '6': ['00110', '01000', '10000', '11110', '10001', '10001', '01110'], '7': ['11111', '00001', '00010', '00100', '01000', '01000', '01000'], '8': ['01110', '10001', '10001', '01110', '10001', '10001', '01110'], '9': ['01110', '10001', '10001', '01111', '00001', '00010', '01100'], ':': ['0', '0', '1', '0', '1', '0', '0'] };
+function led(text, p, on = '#ffffff', off = null, label) {
+  const r = p * 0.4; let x = 0, a = '', b = '';
+  const dot = (cx, cy) => `M${(cx - r).toFixed(1)} ${cy.toFixed(1)}a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(2 * r).toFixed(1)} 0a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(-2 * r).toFixed(1)} 0`;
+  [...String(text)].forEach((ch, i) => { const g = FONT[ch]; if (!g) return; if (i) x += p; g.forEach((row, ry) => [...row].forEach((bit, cx) => { const d = dot(x + cx * p + p / 2, ry * p + p / 2); if (bit === '1') a += d; else b += d; })); x += g[0].length * p; });
+  const w = Math.ceil(x), h = Math.ceil(7 * p);
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label || text)}" style="flex:none;display:block">${off ? `<path d="${b}" fill="${off}"/>` : ''}<path d="${a}" fill="${on}"/></svg>`;
+}
+const LENS = [11, 7, 13, 9, 6, 12, 8, 14, 7, 10, 12, 6, 9, 13, 8, 11, 7, 12, 10, 6, 13, 9, 7, 11, 8, 12, 6, 10, 14, 7, 9, 12, 8, 11, 6, 13, 10, 7, 12, 9, 11, 8, 13, 7, 10, 12, 6, 9];
+function burst(size, r1, n, colorAt, scale, sw) {
+  const c = size / 2; let s = '';
+  for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2 - Math.PI / 2, r2 = r1 + LENS[i % LENS.length] * scale; s += `<line x1="${(c + Math.cos(a) * r1).toFixed(1)}" y1="${(c + Math.sin(a) * r1).toFixed(1)}" x2="${(c + Math.cos(a) * r2).toFixed(1)}" y2="${(c + Math.sin(a) * r2).toFixed(1)}" stroke="${colorAt(i, n)}" stroke-width="${sw}" stroke-linecap="round"/>`; }
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true" style="position:absolute;inset:0">${s}</svg>`;
+}
+
+/* ================= State ================= */
+let saved = {};
+try { saved = JSON.parse(ls.get(STORE)) || {}; } catch (e) {}
+const S = Object.assign({
+  key: 'u' + uid() + uid(), name: '', color: 0, onboarded: false,
+  teams: [],          // [{ code, at }]
+  active: null,
+  own: {},            // leader: code -> team doc
+  cache: {},          // last copy of teams I'm on
+  ring: {},           // code -> occ -> { st: 'up'|'snz', at, t, n, until }
+  pass: {},           // code -> occ -> { reason, note, at }
+  tests: {},          // code -> [{ occ, t, alarmId }]
+  badges: {}, sound: 0, notif: false
+}, saved);
+function save() { ls.set(STORE, JSON.stringify(S)); }
+const ui = { screen: S.onboarded ? 'home' : 'title', hist: [], sheet: null, toast: '', toastT: 0, last: '', intent: null, editProfile: false,
+  form: {}, code: JOIN, codeErr: '', looking: false, alarmId: null, draft: null, ctx: null, power: 0, holding: false, poked: {}, allSeen: {}, tab: 0, carIdx: 0, expand: false, motionOk: false, typing: false };
+if (JOIN && S.onboarded) { ui.screen = 'join'; }
+
+/* ================= Sync ================= */
+const R = { teams: {}, members: {}, tests: {} };
+const clients = [], subs = new Set();
+let dirty = true;
+function connect() {
+  if (!window.mqtt) return;
+  BROKERS.forEach((url, i) => {
+    const c = mqtt.connect(url, { connectTimeout: 8000, reconnectPeriod: 3000, clean: true, clientId: 'rc-' + uid() });
+    c.ok = false; clients[i] = c;
+    c.on('connect', () => { c.ok = true; subs.forEach(t => c.subscribe(t, { qos: 1 })); publishAll(); });
+    c.on('close', () => { c.ok = false; });
+    c.on('message', onMessage);
+  });
+}
+function onMessage(topic, buf) {
+  const p = topic.split('/'), kind = p[1], code = p[2];
+  const body = buf && buf.length ? buf.toString() : '';
+  try {
+    if (kind === 't') {
+      if (!body) return; const t = JSON.parse(body);
+      if (t && t.code === code && (!R.teams[code] || num(t.ts) >= num(R.teams[code].ts))) {
+        R.teams[code] = t;
+        if (isMember(code) && !S.own[code]) {
+          S.cache[code] = t;
+          if ((t.removed || []).includes(S.key)) { dropTeam(code); toast('You were removed from ' + t.name); }
+          save();
+        }
+      }
+    } else if (kind === 'm') {
+      const key = p[3], m = R.members[code] || (R.members[code] = {});
+      if (!body) { delete m[key]; } else { const x = JSON.parse(body); if (x && (!m[key] || num(x.ts) >= num(m[key].ts))) { x.key = key; m[key] = x; } }
+    } else if (kind === 'x') {
+      if (!body) return; const x = JSON.parse(body);
+      if (x && num(x.t)) { R.tests[code] = x; const list = S.tests[code] || (S.tests[code] = []); if (!list.find(e => e.occ === x.occ)) { list.push({ occ: x.occ, t: x.t, alarmId: x.alarmId }); while (list.length > 20) list.shift(); save(); } }
+    } else if (kind === 'p') {
+      if (!body) return; const x = JSON.parse(body); if (!x || x.from === S.key) return;
+      if (x.kind === 'poke') { toast(clean(x.name, 30) + ' poked you. Get up!'); buzz([200, 80, 200]); play(SOUNDS[S.sound]); notify('Roll Call', clean(x.name, 30) + ' poked you'); }
+      else if (x.kind === 'remind') { toast(clean(x.text, 120)); notify('Roll Call', clean(x.text, 120)); buzz(120); }
+    }
+  } catch (e) {}
+  dirty = true;
+}
+function sub(t) { if (subs.has(t)) return; subs.add(t); clients.forEach(c => c && c.ok && c.subscribe(t, { qos: 1 })); }
+function pub(t, obj, retain = true) { const b = obj == null ? '' : JSON.stringify(obj); clients.forEach(c => { if (c && c.ok) try { c.publish(t, b, { retain, qos: 1 }); } catch (e) {} }); }
+function watch(code) { sub(`${NS}/t/${code}`); sub(`${NS}/m/${code}/+`); sub(`${NS}/x/${code}`); sub(`${NS}/p/${code}/${S.key}`); }
+function publishTeam(code) { const t = S.own[code]; if (!t) return; t.ts = Date.now(); save(); pub(`${NS}/t/${code}`, t); dirty = true; }
+const myDoc = code => { const m = S.teams.find(x => x.code === code); return { key: S.key, name: S.name, color: S.color, at: m ? m.at : Date.now(), ring: S.ring[code] || {}, pass: S.pass[code] || {}, ts: Date.now() }; };
+function publishMe() { save(); if (!S.onboarded) return; for (const m of S.teams) pub(`${NS}/m/${m.code}/${S.key}`, myDoc(m.code)); dirty = true; }
+function publishAll() { for (const code of Object.keys(S.own)) if (isMember(code)) pub(`${NS}/t/${code}`, S.own[code]); publishMe(); }
+S.teams.forEach(m => watch(m.code));
+connect();
+setInterval(publishMe, 60e3);
+function lookup(code) {
+  return new Promise(res => {
+    if (S.own[code]) return res(S.own[code]); if (R.teams[code]) return res(R.teams[code]);
+    watch(code); const t0 = Date.now();
+    const iv = setInterval(() => { if (R.teams[code] || Date.now() - t0 > 5000) { clearInterval(iv); res(R.teams[code] || null); } }, 150);
+  });
+}
+
+/* ================= Teams, members, alarms ================= */
+const isMember = code => !!S.teams.find(x => x.code === code);
+const teamOf = code => code ? (S.own[code] || R.teams[code] || S.cache[code] || null) : null;
+const activeTeam = () => { if (!S.teams.find(m => m.code === S.active)) S.active = S.teams[0] ? S.teams[0].code : null; return teamOf(S.active); };
+const isLeader = code => { const t = teamOf(code); return !!(t && t.leaderKey === S.key); };
+const acc = t => (t && TEAMC[t.color]) || RED;
+function dropTeam(code) { S.teams = S.teams.filter(m => m.code !== code); delete S.own[code]; delete S.cache[code]; if (S.active === code) S.active = S.teams[0] ? S.teams[0].code : null; save(); }
+// Everyone on the team: real phones, me, and the sample teammates.
+function members(code) {
+  const t = teamOf(code); if (!t) return [];
+  const removed = new Set(t.removed || []);
+  const out = Object.values(R.members[code] || {}).filter(m => m.key !== S.key && clean(m.name, 30) && !removed.has(m.key)).map(m => ({ ...m, real: true }));
+  if (isMember(code)) out.push({ ...myDoc(code), real: true, me: true });
+  FAKES.forEach((f, i) => { if (!removed.has(f.key)) out.push({ ...f, fake: true, at: num(t.created) + i }); });
+  return out;
+}
+const mColor = m => (m.fake ? m.color : MEC[m.color] || GREEN);
+const occursOn = (al, d) => (Array.isArray(al.days) && al.days.some(Boolean) ? !!al.days[d.getDay()] : al.date === dkey(d));
+const atOn = (al, d) => { const x = new Date(d); x.setHours(al.hh, al.mm, 0, 0); return x.getTime(); };
+// Next time an alarm rings that I still have to deal with.
+function nextOcc(code, al) {
+  const now = Date.now(), today = dayStart(new Date()), mine = S.ring[code] || {};
+  for (let i = -1; i < 9; i++) { const d = addDays(today, i); if (!occursOn(al, d)) continue; const t = atOn(al, d), occ = al.id + '@' + dkey(d); if (t + RING_WINDOW <= now) continue; if (t < num(al.created) - 60e3) continue; if (mine[occ] && mine[occ].st === 'up') continue; return { al, t, occ, d, code }; }
+  return null;
+}
+function upcoming(code) { const t = teamOf(code); return t ? (t.alarms || []).map(a => nextOcc(code, a)).filter(Boolean).sort((a, b) => a.t - b.t) : []; }
+const testScale = occ => (String(occ).includes('@test') ? 0.1 : 1);
+const restApproved = (code, key, occ) => { const t = teamOf(code); return !!(t && t.passes && t.passes[occ] && t.passes[occ][key] === 'ok'); };
+// Status of a teammate for one alarm: null (not yet), up, snz, rest, asleep, missed.
+function stateOf(code, m, ctx) {
+  const now = Date.now(), { occ, t } = ctx;
+  if (m.fake) {
+    const h = hash(occ + m.key), sc = testScale(occ);
+    if (m.rest && h % 3 === 0) return { st: 'rest' };
+    if (now < t) return { st: null };
+    let upAt = t + (m.base + h % m.jit) * 1000 * sc;
+    const pk = ui.poked[occ + '|' + m.key]; if (pk && pk + 5000 < upAt) upAt = Math.max(t + 1000, pk + 5000);
+    const sz = m.snz && h % 4 !== 0;
+    if (now >= upAt) return { st: 'up', at: upAt, n: sz ? 1 : 0 };
+    if (sz && now > t + 20000 * sc) return { st: 'snz', n: 1 };
+    return { st: 'asleep' };
+  }
+  if (restApproved(code, m.key, occ)) return { st: 'rest' };
+  const r = m.ring && m.ring[occ];
+  if (r && r.st === 'up') return { st: 'up', at: r.at, n: num(r.n) };
+  if (now < t) return { st: null };
+  if (r && r.st === 'snz' && now < num(r.until)) return { st: 'snz', n: num(r.n) };
+  if (now > t + RING_WINDOW + SNOOZE_MS * MAX_SNOOZE) return { st: 'missed' };
+  return { st: 'asleep', n: r ? num(r.n) : 0 };
+}
+function tally(code, ctx) {
+  const ms = members(code).map(m => ({ m, s: stateOf(code, m, ctx) }));
+  const active = ms.filter(x => x.s.st !== 'rest');
+  const up = active.filter(x => x.s.st === 'up').sort((a, b) => a.s.at - b.s.at);
+  return { ms, active, up, snz: active.filter(x => x.s.st === 'snz'), asleep: active.filter(x => x.s.st !== 'up'), rest: ms.filter(x => x.s.st === 'rest') };
+}
+function testCtx(code) {
+  const x = R.tests[code]; if (!x) return null; const t = teamOf(code); if (!t) return null;
+  const al = (t.alarms || []).find(a => a.id === x.alarmId) || { id: 'test', name: 'Wake-up test', check: 'swipe', hh: new Date(x.t).getHours(), mm: new Date(x.t).getMinutes() };
+  return { al, t: x.t, occ: x.occ, code, test: true };
+}
+// Is my phone ringing right now?
+function ringingNow() {
+  const now = Date.now(), today = dayStart(new Date());
+  for (const m of S.teams) {
+    const code = m.code, team = teamOf(code); if (!team) continue;
+    const mine = S.ring[code] || {};
+    const cands = [];
+    const tc = testCtx(code); if (tc && tc.t >= num(m.at) - 5000) cands.push(tc);
+    for (const d of [addDays(today, -1), today]) for (const al of team.alarms || []) if (occursOn(al, d)) cands.push({ al, t: atOn(al, d), occ: al.id + '@' + dkey(d), code });
+    for (const c of cands) {
+      if (c.t < num(c.al.created) - 60e3 || c.t < num(m.at) - 60e3) continue;
+      if (restApproved(code, S.key, c.occ)) continue;
+      const r = mine[c.occ];
+      if (r && r.st === 'up') continue;
+      if (r && r.st === 'snz') { if (now >= r.until && now < r.until + RING_WINDOW) return c; continue; }
+      if (now >= c.t && now < c.t + RING_WINDOW) return c;
+    }
+  }
+  return null;
+}
+function snoozedNow() {
+  const now = Date.now();
+  for (const m of S.teams) for (const [occ, r] of Object.entries(S.ring[m.code] || {})) if (r.st === 'snz' && now < r.until) return { code: m.code, occ, r };
+  return null;
+}
+// Past mornings for the weekly board (alarms + test rings), oldest first.
+function pastOccs(code, days = 7) {
+  const t = teamOf(code); if (!t) return [];
+  const now = Date.now(), today = dayStart(new Date()), out = [];
+  for (let i = days - 1; i >= 0; i--) { const d = addDays(today, -i); for (const al of t.alarms || []) if (occursOn(al, d)) { const at = atOn(al, d); if (at + 15 * 60e3 < now) out.push({ al, t: at, occ: al.id + '@' + dkey(d), code }); } }
+  for (const x of S.tests[code] || []) if (x.t > now - days * 864e5 && x.t + 90e3 < now) out.push({ al: { id: x.alarmId }, t: x.t, occ: x.occ, code, test: true });
+  return out.sort((a, b) => a.t - b.t);
+}
+function weekBoard(code) {
+  const occs = pastOccs(code), ms = members(code), rows = new Map(ms.map(m => [m.key, { m, first: 0, streak: 0, snz: 0, ups: 0 }]));
+  for (const c of occs) {
+    const st = ms.map(m => ({ m, s: stateOf(code, m, c) }));
+    const ups = st.filter(x => x.s.st === 'up').sort((a, b) => a.s.at - b.s.at);
+    if (ups[0]) rows.get(ups[0].m.key).first++;
+    for (const x of st) { const r = rows.get(x.m.key); if (x.m.real && c.t < num(x.m.at) - 60e3) continue; if (x.s.st === 'up') { r.streak++; r.ups++; r.snz += num(x.s.n); } else if (x.s.st !== 'rest') { r.streak = 0; } }
+  }
+  return [...rows.values()];
+}
+function teamStreak(code) { let n = 0; for (const c of pastOccs(code, 30)) { const t = tally(code, c); if (t.active.length && t.up.length === t.active.length) n++; else n = 0; } return n; }
+function passesLeft(code) { const t = teamOf(code), mon = new Date().getMonth(); let used = 0; for (const [occ, keys] of Object.entries((t && t.passes) || {})) if (keys[S.key] === 'ok') { const d = occ.split('@')[1]; if (d && Number(d.slice(5, 7)) - 1 === mon) used++; } return Math.max(0, PASSES - used); }
+
+/* ================= Sound, buzz, notifications ================= */
+let audio = null, wakeLock = null, lastBeep = 0;
+function unlock() {
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  if (!audio) { try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+  if (audio && audio.state === 'suspended') audio.resume();
+  if (!wakeLock && navigator.wakeLock && S.onboarded) navigator.wakeLock.request('screen').then(l => { wakeLock = l; l.addEventListener('release', () => { wakeLock = null; }); }).catch(() => {});
+}
+document.addEventListener('pointerdown', unlock, { capture: true });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { unlock(); dirty = true; } });
+function note(type, f, start, len, vol, f2) {
+  const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + start;
+  o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.linearRampToValueAtTime(f2, t + len);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.02); g.gain.setValueAtTime(vol, t + len - 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+  o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + len + 0.02);
+}
+function play(name) {
+  if (!audio || audio.state !== 'running') return;
+  if (name === 'Whistle') { for (let i = 0; i < 6; i++) note('sine', 2600, i * 0.09, 0.08, 0.14, 2900); note('sine', 2700, 0.6, 0.5, 0.14); }
+  else if (name === 'Buzzer') { note('square', 140, 0, 0.9, 0.12); note('sawtooth', 143, 0, 0.9, 0.06); }
+  else if (name === 'Chime') { [1047, 1319, 1568, 2093].forEach((f, i) => note('sine', f, i * 0.16, 0.5, 0.14)); }
+  else { [523, 659, 784, 1047].forEach((f, i) => note('triangle', f, i * 0.12, 0.22, 0.16)); [523, 659, 784, 1047].forEach((f, i) => note('triangle', f, 0.6 + i * 0.12, 0.22, 0.16)); }
+}
+const buzz = p => { if (navigator.vibrate) try { navigator.vibrate(p); } catch (e) {} };
+function notify(title, body) { if (!S.notif || !('Notification' in window) || Notification.permission !== 'granted' || !document.hidden) return; try { new Notification(title, { body, tag: 'roll-call', renotify: true }); } catch (e) {} }
+
+/* ================= Navigation ================= */
+function go(screen, opts = {}) { if (!opts.replace && ui.screen !== screen) ui.hist.push(ui.screen); ui.screen = screen; ui.sheet = null; window.scrollTo(0, 0); render(true); }
+function back() { ui.screen = ui.hist.pop() || (S.onboarded ? 'home' : 'title'); ui.sheet = null; ui.codeErr = ''; window.scrollTo(0, 0); render(true); }
+function home() { ui.hist = []; ui.screen = 'home'; ui.sheet = null; window.scrollTo(0, 0); render(true); }
+function toast(t) { ui.toast = t; ui.toastT = Date.now(); render(true); }
+
+/* ================= Shared pieces ================= */
+const hdr = (title, right = '', act = 'back') => `<div class="hdr"><button class="icon-btn" data-act="${act}" aria-label="Back" style="margin-left:-8px">${ic('back', 24, INK)}</button><span class="t">${esc(title)}</span>${right}</div>`;
+const stepHdr = (label, act = 'back') => `<div class="hdr"><button class="icon-btn" data-act="${act}" aria-label="Back" style="margin-left:-8px">${ic('back', 24, INK)}</button><span class="stepl">${esc(label)}</span></div>`;
+const av = (m, size = 36, opts = {}) => { const c = mColor(m), fs = Math.round(size * (initials(m.name).length > 1 ? .32 : .38)); return `<span class="av" style="width:${size}px;height:${size}px;font-size:${fs}px;${opts.fill ? `background:${c};color:${inkOn(c)}` : `color:${c}`}">${esc(m.me ? (size < 30 ? 'Y' : 'YOU') : initials(m.name))}</span>`; };
+const RC = { up: GREEN, snz: AMBER, asleep: '#5a5a5a', missed: '#5a5a5a', rest: '#3a3a3a', null: GREEN };
+const rav = (m, st, size = 48) => { const dash = st === 'asleep' || st === 'rest' || st === 'missed'; const inner = size - 12; const lbl = m.me ? 'YOU' : initials(m.name); return `<span class="ring-av ${dash ? 'dash' : ''}" style="width:${size}px;height:${size}px;--rc:${m.me && st == null ? INK : RC[st]}"><i></i><b style="width:${inner}px;height:${inner}px;font-size:${Math.round(size * (lbl.length > 2 ? .22 : .3))}px;color:${st === 'rest' ? DIM : INK}">${esc(lbl)}</b></span>`; };
+const swatches = (act, list, cur) => `<div class="sw-row">${list.map((c, i) => `<button class="sw ${cur === i ? 'on' : ''}" data-act="${act}" data-v="${i}" aria-label="Color ${i + 1}"><i style="background:${c}"></i>${cur === i ? ic('check', 18, inkOn(c), 3) : ''}</button>`).join('')}</div>`;
+const teamBadge = (t, size = 34) => { const c = acc(t); return `<span class="badge" style="width:${size}px;height:${size}px;background:${c};color:${inkOn(c)};font-size:${Math.round(size * .45)}px">${esc((clean(t && t.name, 30) || 'T')[0].toUpperCase())}</span>`; };
+const meAv = (size = 34) => { const c = MEC[S.color] || GREEN; return `<button class="av" data-act="profile" aria-label="Profile" style="width:${size}px;height:${size}px;font-size:${Math.round(size * .4)}px;color:${c}">${esc(initials(S.name || 'Y'))}</button>`; };
+
+/* ================= Screens: onboarding ================= */
+function vTitle() {
+  return `<div class="scr center" style="gap:16px">
+    <div class="grow"></div>
+    <div style="position:relative;width:230px;height:230px;display:flex;align-items:center;justify-content:center">${burst(230, 78, 56, i => i < 26 ? GREEN : i < 33 ? AMBER : '#3a3a3a', 2.4, 3.2)}${led('6:00', 6.4)}</div>
+    <div style="height:14px"></div>
+    <h1 class="caps" style="font-size:36px">ROLL CALL</h1>
+    <p class="lede" style="font-size:16px">Show up together.</p>
+    <div class="grow"></div>
+    <button class="btn white" data-act="startCreate">Create a team</button>
+    <button class="btn outline" data-act="startJoin">Join with a code</button>
+    <p class="small" style="margin:0">For teams, study groups, clubs and friends.</p>
+  </div>`;
+}
+function vSetup() {
+  const f = ui.form, name = f.name ?? S.name, col = f.color ?? S.color, c = MEC[col] || GREEN;
+  return `<div class="scr">
+    ${ui.editProfile ? hdr('Edit profile') : stepHdr('STEP 1 OF 2')}
+    <div class="col"><h1 class="h1">${ui.editProfile ? 'Your name and color' : 'Set up your profile'}</h1><p class="lede">Your team sees this name and color when you wake up.</p></div>
+    <div class="col" style="align-items:center;gap:12px">
+      <div style="position:relative;width:150px;height:150px;display:flex;align-items:center;justify-content:center">${burst(150, 60, 40, () => c, .9, 2.4)}<span class="badge" style="width:104px;height:104px;background:${c};color:${inkOn(c)};font-size:42px">${esc(clean(name, 30) ? initials(name) : '?')}</span></div>
+      <span class="chip" style="color:${GREEN}">${ui.editProfile ? esc(titleChip()) : 'NEW MEMBER'}</span>
+    </div>
+    <span class="lab">NAME</span>
+    <input class="input" data-in="name" value="${esc(name)}" placeholder="Your first name" maxlength="24" autocapitalize="words" autocomplete="given-name" enterkeyhint="done">
+    <span class="lab">COLOR</span>
+    ${swatches('pcolor', MEC, col)}
+    <div class="grow"></div>
+    <button class="btn white" data-act="setupNext" ${clean(name, 24) ? '' : 'disabled'} data-need="name">${ui.editProfile ? 'Save' : 'Continue'}</button>
+    ${ui.editProfile ? '' : '<div class="dots"><i class="on" style="background:var(--ink)"></i><i></i></div>'}
+  </div>`;
+}
+function vCreate() {
+  const f = ui.form, nm = f.tname ?? '', col = f.tcolor ?? 0, onb = !S.onboarded;
+  return `<div class="scr">
+    ${onb ? stepHdr('STEP 2 OF 2') : hdr('New team')}
+    <div class="col"><h1 class="h1">Name your team</h1><p class="lede">You’ll be the leader. You set the alarms and invite people.</p></div>
+    <div class="row card" style="gap:14px">${teamBadge({ name: nm || 'T', color: col }, 46)}<div class="col" style="gap:3px"><b style="font-size:17px">${esc(clean(nm, 30) || 'Your team')}</b><span class="small">You lead this team</span></div></div>
+    <span class="lab">TEAM NAME</span>
+    <input class="input" data-in="tname" value="${esc(nm)}" placeholder="Westside Baseball" maxlength="30" autocapitalize="words" enterkeyhint="done">
+    <span class="lab">TEAM COLOR</span>
+    <div class="sw-row" style="flex-wrap:wrap;gap:10px 0">${TEAMC.map((c, i) => `<button class="sw ${col === i ? 'on' : ''}" data-act="tcolor" data-v="${i}" aria-label="Team color ${i + 1}" style="width:25%;justify-content:center"><i style="background:${c}"></i>${col === i ? ic('check', 18, inkOn(c), 3) : ''}</button>`).join('')}</div>
+    <div class="grow"></div>
+    <button class="btn white" data-act="createTeam" ${clean(nm, 30) ? '' : 'disabled'} data-need="tname">Create team</button>
+    ${onb ? '<div class="dots"><i></i><i class="on" style="background:var(--ink)"></i></div>' : ''}
+  </div>`;
+}
+function vJoin() {
+  const c = ui.code, onb = !S.onboarded;
+  return `<div class="scr">
+    ${onb ? stepHdr('STEP 2 OF 2') : hdr('Join a team')}
+    <div class="col"><h1 class="h1">Got a team code?</h1><p class="lede">Ask your coach or team leader for the six-character code.</p></div>
+    <label class="codebox">${[0, 1, 2, 3, 4, 5].map(i => `<span class="cell ${i === Math.min(c.length, 5) ? 'cur' : ''}">${esc(c[i] || '')}</span>`).join('')}
+      <input id="codeIn" data-in="code" value="${esc(c)}" maxlength="6" autocapitalize="characters" autocomplete="one-time-code" spellcheck="false" aria-label="Team code" enterkeyhint="go"></label>
+    ${ui.codeErr ? `<p style="margin:0;color:${RED};font-size:13px;font-weight:700">${esc(ui.codeErr)}</p>` : ''}
+    <div class="row" style="gap:12px"><i style="flex:1;height:1px;background:var(--line)"></i><span class="lab" style="color:var(--dim)">OR</span><i style="flex:1;height:1px;background:var(--line)"></i></div>
+    <div class="row card" style="gap:14px;padding:14px 16px 14px 14px"><span class="av" style="width:46px;height:46px;border-radius:12px">${ic('qr', 22, INK, 2)}</span><div class="col" style="gap:3px;flex:1"><b style="font-size:15px">Scan a QR code</b><span class="small">Point your phone camera at the team’s code</span></div></div>
+    <div class="grow"></div>
+    <div class="row" style="justify-content:center;gap:8px"><i style="width:8px;height:8px;border-radius:4px;background:${GREEN}"></i><span class="small" style="color:var(--mute)">Your team will see when you’re up</span></div>
+    <button class="btn white" data-act="joinTeam" ${c.length === 6 && !ui.looking ? '' : 'disabled'}>${ui.looking ? 'Looking for your team…' : 'Join team'}</button>
+  </div>`;
+}
+
+/* ================= Home ================= */
+function vHome() {
+  const team = activeTeam();
+  if (!team) return `<div class="scr center"><div class="grow"></div><h1 class="h1">You’re not on a team yet</h1><p class="lede">Create one or join with a code.</p><div class="grow"></div><button class="btn white" data-act="startCreate">Create a team</button><button class="btn outline" data-act="startJoin">Join with a code</button></div>`;
+  const code = team.code, lead = isLeader(code), up = upcoming(code), ms = members(code), snz = snoozedNow();
+  const cards = up.map((o, i) => {
+    const tl = tally(code, o), going = tl.ms.length - tl.rest.length, avs = tl.ms.filter(x => x.s.st !== 'rest').slice(0, 3);
+    return `<div class="acard" data-act="openAlarm" data-v="${o.al.id}">
+      <div class="row sb"><span class="lab">${i === 0 ? 'NEXT ALARM' : i === 1 ? 'THEN' : 'LATER'}</span>${lead ? `<button class="row" data-act="editAlarm" data-v="${o.al.id}" style="gap:5px;color:var(--acc);font-size:12px;font-weight:700">${ic('pen', 13, 'currentColor')}Edit</button>` : `<span class="lab" style="color:var(--dim)">${i + 1} of ${up.length}</span>`}</div>
+      <b style="font-size:18px">${esc(o.al.name)}</b>
+      <div class="row" style="gap:8px;align-items:flex-end" data-hold="test" data-v="${o.al.id}">${led(hm(o.al.hh, o.al.mm), 8, '#ffffff', '#303030')}<b style="font-size:14px;color:#d6d6d6">${apm(o.al.hh)}</b></div>
+      <span style="font-size:13px;font-weight:600;color:#bdbdbd">${esc(dateLabel(new Date(o.t)))} · ${countdown(o.t - Date.now())}${o.al.place ? ' · ' + esc(o.al.place) : ''}</span>
+      <div class="row" style="gap:10px;padding-top:12px;border-top:1px solid #2c2c2c">
+        <div class="avs">${avs.map(x => `<span class="av" style="background:${mColor(x.m)};color:${inkOn(mColor(x.m))}">${esc(x.m.me ? 'Y' : initials(x.m.name))}</span>`).join('')}${going > 3 ? `<span class="av" style="color:var(--mute)">+${going - 3}</span>` : ''}</div>
+        <b style="flex:1;font-size:13px">${going} of ${ms.length} going</b>
+        ${lead ? `<button class="pill out" data-act="remind" data-v="${o.al.id}">Remind</button>` : ''}
+      </div></div>`;
+  });
+  const board = weekBoard(code), tabs = ['First up', 'Streak', 'Fewest snoozes'];
+  const sorted = board.slice().sort(ui.tab === 0 ? (a, b) => b.first - a.first || b.streak - a.streak : ui.tab === 1 ? (a, b) => b.streak - a.streak || b.first - a.first : (a, b) => a.snz - b.snz || b.ups - a.ups);
+  return `<div class="scr" style="gap:20px">
+    <div class="teamhdr">
+      <button class="row" data-act="teams" style="gap:10px;min-width:0;flex:1">${teamBadge(team)}<b style="font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(team.name)}</b>${ic('down', 14, INK, 2.6)}${lead ? '<span class="chip" style="color:var(--acc);height:20px;font-size:9px">LEADER</span>' : ''}</button>
+      ${meAv()}
+    </div>
+    ${snz ? `<div class="banner">${ic('moon', 18, AMBER, 2.2)}<span style="flex:1">Snoozing. Rings again ${countdown(snz.r.until - Date.now())}</span></div>` : ''}
+    ${cards.length ? `<div class="col" style="gap:10px"><div class="car" id="car">${cards.join('')}</div>${cards.length > 1 ? `<div class="dots" id="cardots">${cards.map((c, i) => `<i class="${i === ui.carIdx ? 'on' : ''}"></i>`).join('')}</div>` : ''}</div>`
+      : `<div class="card col" style="gap:8px;padding:22px 18px"><span class="lab">NEXT ALARM</span><b style="font-size:18px">No alarms yet</b><span class="small">${lead ? 'Set the first one for your team.' : 'Your leader hasn’t set one yet. You’ll see it here.'}</span></div>`}
+    ${lead ? `<button class="btn red" data-act="newAlarm" style="height:52px;border-radius:26px">${ic('plus', 18, 'currentColor', 2.8)}New team alarm</button>` : ''}
+    <div class="col" style="gap:12px;margin-top:6px">
+      <div class="col" style="gap:8px"><span style="font-size:12px;font-weight:700;letter-spacing:.14em">THIS WEEK</span><i style="height:1px;background:#3a3a3a"></i></div>
+      <div class="tabs">${tabs.map((t, i) => `<button class="pill ${i === ui.tab ? 'out' : 'gray'}" data-act="tab" data-v="${i}">${t}</button>`).join('')}</div>
+      <div>${sorted.slice(0, 6).map((r, i) => {
+        const main = ui.tab === 0 ? `First up ${r.first}×` : ui.tab === 1 ? `${r.streak}-day streak` : `${r.snz} snooze${r.snz === 1 ? '' : 's'}`;
+        const subl = ui.tab === 0 ? `${r.streak}-day streak` : ui.tab === 1 ? `First up ${r.first}×` : `${r.ups} wake-up${r.ups === 1 ? '' : 's'}`;
+        return `<div class="lb"><span class="rk" style="color:${i === 0 ? 'var(--acc)' : INK}">${i + 1}</span>${i === 0 ? `<span class="av" style="width:36px;height:36px;font-size:12px;background:var(--acc);color:var(--onacc)">${esc(r.m.me ? 'YOU' : initials(r.m.name))}</span>` : `<span class="av" style="width:36px;height:36px;font-size:12px">${esc(r.m.me ? 'YOU' : initials(r.m.name))}</span>`}<b style="flex:1;font-size:14px">${esc(r.m.me ? 'You' : r.m.name)}</b><div class="st"><b>${main}</b><small>${subl}</small></div></div>`;
+      }).join('')}</div>
+    </div>
+  </div>`;
+}
+
+/* ================= Alarm detail, new alarm, invite ================= */
+function vAlarm() {
+  const team = activeTeam(); if (!team) return vHome();
+  const code = team.code, al = (team.alarms || []).find(a => a.id === ui.alarmId); if (!al) return vHome();
+  const lead = isLeader(code), o = nextOcc(code, al) || { al, t: atOn(al, new Date()), occ: al.id + '@' + dkey(new Date()), code };
+  const tl = tally(code, o), mine = (S.pass[code] || {})[o.occ], approved = restApproved(code, S.key, o.occ), declined = team.passes && team.passes[o.occ] && team.passes[o.occ][S.key] === 'no';
+  const reqs = lead ? members(code).filter(m => m.real && !m.me && m.pass && m.pass[o.occ] && !(team.passes && team.passes[o.occ] && team.passes[o.occ][m.key])) : [];
+  let bottom;
+  if (lead) bottom = `<button class="btn outline" data-act="editAlarm" data-v="${al.id}">${ic('pen', 16, INK)}Edit alarm</button><button class="btn" style="color:${RED};height:44px" data-act="askDelete" data-v="${al.id}">Delete alarm</button>`;
+  else if (approved) bottom = `<div class="banner">${ic('ticket', 18, AMBER, 2)}<span style="flex:1">Rest pass approved. You won’t ring for this one.</span></div>`;
+  else if (mine && !declined) bottom = `<div class="banner">${ic('ticket', 18, AMBER, 2)}<span style="flex:1">Rest pass sent. Waiting on ${esc(team.leaderName || 'your leader')}.</span></div>`;
+  else bottom = `${declined ? `<p class="small" style="text-align:center;margin:0;color:${RED}">Your rest pass was declined.</p>` : `<p style="text-align:center;margin:0;font-size:13px;font-weight:600;color:var(--mute)">Can’t make it?</p>`}<button class="btn outline" data-act="restSheet" ${passesLeft(code) ? '' : 'disabled'}>${ic('ticket', 18, AMBER, 2)}${passesLeft(code) ? 'Use a rest pass' : 'No rest passes left'}</button>`;
+  return `<div class="scr" style="gap:16px">
+    ${hdr('Alarm')}
+    <div class="card col" style="gap:12px;padding:18px">
+      <div class="row sb"><span class="chip" style="color:var(--acc)">${esc(team.name.toUpperCase())}</span><span class="chip" style="color:var(--mute)">${o.t > Date.now() ? shortIn(o.t - Date.now()) : 'NOW'}</span></div>
+      <div class="row" style="gap:8px;align-items:flex-end">${led(hm(al.hh, al.mm), 7.5, '#ffffff', '#303030')}<b style="font-size:15px;color:#d6d6d6">${apm(al.hh)}</b></div>
+      <b style="font-size:20px">${esc(al.name)}</b>
+      <span style="font-size:12px;font-weight:600;color:var(--mute)">${esc(daysLabel(al.days))}${al.place ? ' · ' + esc(al.place) : ''} · set by ${esc(team.leaderName || 'leader')}</span>
+      <span style="font-size:12px;font-weight:600;color:${GREEN}">+50 on time · +20 no snooze</span>
+    </div>
+    <div class="row card" style="gap:14px;padding:14px 16px 14px 14px"><span class="av" style="width:46px;height:46px;border-radius:12px">${ic(al.check === 'shake' ? 'shake' : 'swipe', 22, AMBER, 2.2)}</span><div class="col" style="gap:3px;flex:1"><b style="font-size:15px">Wake-up check: ${al.check === 'shake' ? 'Shake' : 'Swipe'}</b><span class="small">${al.check === 'shake' ? 'Shake your phone to fill the ring and turn it off' : 'Swipe all the way to turn it off'}</span></div></div>
+    ${reqs.length ? `<span class="lab">REST PASS REQUESTS</span><div class="list">${reqs.map(m => `<div class="li">${av(m, 36)}<div class="nm"><b>${esc(m.name)}</b><small>${esc(m.pass[o.occ].reason || 'Rest pass')}${m.pass[o.occ].note ? ' · ' + esc(clean(m.pass[o.occ].note, 60)) : ''}</small></div><button class="pill gray" data-act="pass" data-v="${m.key}|${o.occ}|no">Decline</button><button class="pill fill" data-act="pass" data-v="${m.key}|${o.occ}|ok">Approve</button></div>`).join('')}</div>` : ''}
+    <span class="lab">GOING · ${tl.ms.length - tl.rest.length} READY · ${tl.rest.length} RESTING</span>
+    <div class="grid">${tl.ms.map(x => `<div class="g">${rav(x.m, x.s.st === 'rest' ? 'rest' : null, 52)}<span style="color:${x.s.st === 'rest' ? DIM : 'inherit'}">${esc(x.m.me ? 'You' : x.m.name.split(' ')[0])}</span></div>`).join('')}</div>
+    <div class="grow"></div>
+    ${bottom}
+  </div>`;
+}
+function vNewAlarm() {
+  const team = activeTeam(); if (!team) return vHome();
+  const d = ui.draft; const hh = d.hh, mm = d.mm;
+  return `<div class="scr" style="gap:14px">
+    ${hdr(d.id ? 'Edit alarm' : 'New alarm')}
+    <div class="row card" style="padding:10px 14px 10px 10px">${teamBadge(team)}<div class="col" style="gap:2px;flex:1"><span class="lab" style="color:var(--dim)">FOR TEAM</span><b style="font-size:15px">${esc(team.name)}</b></div></div>
+    <div class="timebox">
+      <div class="tb" style="width:80px">${led(String(h12(hh)), 6)}</div>${led(':', 6, MUTE)}<div class="tb" style="width:110px;box-shadow:inset 0 0 0 2px var(--ink);background:#2a2a2a">${led(String(mm).padStart(2, '0'), 6)}</div>
+      <input type="time" data-in="time" value="${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}" aria-label="Alarm time">
+      <div class="seg"><button class="${hh < 12 ? 'on' : ''}" data-act="ampm" data-v="am">AM</button><button class="${hh >= 12 ? 'on' : ''}" data-act="ampm" data-v="pm">PM</button></div>
+    </div>
+    <span class="lab">REPEAT</span>
+    <div class="days">${D1.map((x, i) => `<button class="day ${d.days[i] ? 'on' : ''}" data-act="day" data-v="${i}" aria-label="${DAYN[i]}">${x}</button>`).join('')}</div>
+    <span class="lab">WAKE-UP CHECK</span>
+    <div class="opt3"><button class="${d.check === 'swipe' ? 'on' : ''}" data-act="check" data-v="swipe">${ic('swipe', 24, 'currentColor', 2.2)}Swipe</button><button class="${d.check === 'shake' ? 'on' : ''}" data-act="check" data-v="shake">${ic('shake', 24, 'currentColor', 2.2)}Shake</button></div>
+    <div class="row card" style="padding:0 16px;gap:10px">${ic('pen', 16, DIM)}<input class="input sm" style="padding:0;background:none" data-in="aname" value="${esc(d.name)}" placeholder="Alarm name" maxlength="30"></div>
+    <div class="row card" style="padding:0 16px;gap:10px">${ic('pin', 16, DIM)}<input class="input sm" style="padding:0;background:none" data-in="aplace" value="${esc(d.place)}" placeholder="Where (optional)" maxlength="30"></div>
+    <div class="grow"></div>
+    <button class="btn red" data-act="saveAlarm" ${clean(d.name, 30) ? '' : 'disabled'} data-need="aname">${d.id ? 'Save alarm' : 'Create alarm'}</button>
+  </div>`;
+}
+function qrSvg(text) {
+  if (!window.qrcode) return '';
+  try { const q = qrcode(0, 'M'); q.addData(text); q.make(); const n = q.getModuleCount(), c = 7; let s = '';
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) s += `<rect x="${x * c}" y="${y * c}" width="${c - .6}" height="${c - .6}" rx="1.4"/>`;
+    return `<svg width="${Math.min(196, n * c)}" height="${Math.min(196, n * c)}" viewBox="0 0 ${n * c} ${n * c}" role="img" aria-label="QR code"><g fill="${INK}">${s}</g></svg>`; } catch (e) { return ''; }
+}
+const inviteUrl = code => location.origin + location.pathname + '?join=' + code;
+function vInvite() {
+  const team = activeTeam(); if (!team) return vHome();
+  return `<div class="scr">
+    ${hdr('Invite')}
+    <div class="col"><h1 class="h1">Invite people to ${esc(team.name)}</h1><p class="lede">They join with the code or by scanning the QR.</p></div>
+    <div class="card col" style="align-items:center;gap:16px;padding:24px">
+      ${qrSvg(inviteUrl(team.code))}
+      <b style="font-size:34px;font-weight:800;letter-spacing:.24em;margin-right:-.24em">${esc(team.code)}</b>
+      <span class="lab" style="color:var(--dim)">TEAM CODE</span>
+      <button class="pill gray" data-act="copyCode" style="color:var(--ink)">${ic('copy', 14, INK, 2.2)}Copy code</button>
+    </div>
+    <div class="grow"></div>
+    <button class="btn red" data-act="shareInvite">${ic('share', 18, 'currentColor')}Share invite link</button>
+    <a class="btn outline" style="text-decoration:none;color:var(--ink)" href="sms:&body=${encodeURIComponent('Join ' + team.name + ' on Roll Call: ' + inviteUrl(team.code))}">${ic('msg', 18, INK, 2.2)}Text an invite</a>
+  </div>`;
+}
+
+/* ================= Teams, profile ================= */
+function vTeams() {
+  const team = activeTeam(); if (!team) return vHome();
+  const code = team.code, lead = isLeader(code), ms = members(code);
+  const order = ms.slice().sort((a, b) => (b.key === team.leaderKey) - (a.key === team.leaderKey) || (b.me ? 1 : 0) - (a.me ? 1 : 0) || num(a.at) - num(b.at));
+  const shown = ui.expand ? order : order.slice(0, 5);
+  const others = S.teams.filter(m => m.code !== code).map(m => teamOf(m.code)).filter(Boolean);
+  return `<div class="scr">
+    <div class="hdr"><button class="icon-btn" data-act="back" aria-label="Back" style="margin-left:-8px">${ic('back', 24, INK)}</button><span class="t">Teams</span>${meAv(38)}</div>
+    <span class="lab">CURRENT TEAM</span>
+    <div class="card col" style="gap:14px;padding:16px 16px 8px">
+      <div class="row">${teamBadge(team, 46)}<div class="col" style="gap:3px;flex:1;min-width:0"><b style="font-size:17px">${esc(team.name)}</b><span class="small" style="color:var(--mute)">${ms.length} members · ${lead ? (team.alarms || []).length + ' alarm' + ((team.alarms || []).length === 1 ? '' : 's') : 'Led by ' + esc(team.leaderName || 'leader')}</span></div>${lead ? `<button class="pill out" data-act="editTeam">${ic('pen', 12, 'currentColor', 2.6)}Edit</button>` : ''}</div>
+      <i style="height:1px;background:var(--line)"></i>
+      <div class="row sb"><span class="lab">MEMBERS · ${ms.length}</span>${lead ? `<button class="pill fill" data-act="invite">${ic('plus', 13, 'currentColor', 3)}Add people</button>` : ''}</div>
+      <div>${shown.map(m => { const isL = m.key === team.leaderKey; return `<div class="li">${av(m, 36, { fill: m.me && isL })}<div class="nm"><b>${esc(m.me ? 'You' : m.name)}</b><small style="color:${isL ? 'var(--acc)' : DIM}">${isL ? 'Leader' : 'Member'}</small></div>${lead && !m.me ? `<button class="icon-btn" style="width:30px;height:30px;border:1.5px solid #3a3a3a" data-act="askRemove" data-v="${m.key}" aria-label="Remove ${esc(m.name)}">${ic('x', 12, MUTE, 3)}</button>` : ''}</div>`; }).join('')}</div>
+      ${order.length > 5 ? `<button class="small" style="padding:6px 0 4px;color:var(--mute);font-weight:700" data-act="expand">${ui.expand ? 'Show fewer' : 'See all ' + order.length + ' members'}</button>` : ''}
+      ${lead ? '' : `<button style="padding:4px 0 8px;color:${RED};font-size:12px;font-weight:700" data-act="askLeave">Leave team</button>`}
+    </div>
+    ${others.length ? `<span class="lab">SWITCH TEAM</span><div class="list">${others.map(t => { const nx = upcoming(t.code)[0]; return `<button class="li" style="width:100%;text-align:left" data-act="switch" data-v="${t.code}">${teamBadge(t, 36)}<div class="nm"><b>${esc(t.name)}</b><small>${nx ? 'Next alarm ' + esc(dateLabel(new Date(nx.t)).split(',')[0]) + ' · ' + hm(nx.al.hh, nx.al.mm) + ' ' + apm(nx.al.hh) : 'No alarms set'}</small></div>${isLeader(t.code) ? '<span class="chip" style="color:var(--mute);height:20px;font-size:9px">LEADER</span>' : ''}${ic('chev', 16, DIM)}</button>`; }).join('')}</div>` : ''}
+    <div class="grow"></div>
+    <div class="row" style="gap:10px"><button class="btn white" style="flex:1;height:48px;font-size:13px" data-act="startCreate">${ic('plus', 15, 'currentColor', 3)}Create a team</button><button class="btn outline" style="flex:1;height:48px;font-size:13px" data-act="startJoin">Join with code</button></div>
+  </div>`;
+}
+function myStats() {
+  let ups = 0, snz = 0, rise = 0, n = 0;
+  for (const code of Object.keys(S.ring)) for (const r of Object.values(S.ring[code])) { snz += num(r.n); if (r.st === 'up') { ups++; if (r.t) { rise += Math.max(0, r.at - r.t); n++; } } }
+  const avg = n ? Math.round(rise / n / 1000) : 0;
+  return { ups, snz, avg: Math.floor(avg / 60) + ':' + String(avg % 60).padStart(2, '0') };
+}
+const titleChip = () => S.badges.full ? 'FULL TEAM' : S.badges.early ? 'EARLY BIRD' : S.badges.week ? '7-DAY RISER' : 'NEW MEMBER';
+function vProfile() {
+  const st = myStats(), c = MEC[S.color] || GREEN;
+  const badges = [['Early Bird', 'star', AMBER, '#2e2a1c', S.badges.early], ['7 days', 'flame', RED, '#2e1c1c', S.badges.week], ['Full team', 'crown', GREEN, '#1f2a16', S.badges.full], ['Night owl', 'lock', '#5a5a5a', '#1f1f1f', false]];
+  const got = badges.filter(b => b[4]).length;
+  return `<div class="scr" style="gap:16px">
+    ${hdr('Profile')}
+    <div class="col" style="align-items:center;gap:10px">
+      <div style="position:relative;width:130px;height:130px;display:flex;align-items:center;justify-content:center">${burst(130, 52, 40, () => c, .8, 2.2)}<span class="badge" style="width:90px;height:90px;background:${c};color:${inkOn(c)};font-size:36px">${esc(initials(S.name))}</span></div>
+      <b style="font-size:26px;font-weight:800">${esc(S.name)}</b>
+      <span class="chip" style="color:${GREEN}">${esc(titleChip())}</span>
+    </div>
+    <div class="row" style="gap:10px">${[[String(st.ups), 'WAKE-UPS'], [st.avg, 'AVG TO RISE'], [String(st.snz), 'SNOOZES']].map(([v, l]) => `<div class="card col" style="flex:1;align-items:center;gap:10px;padding:16px 0 14px">${led(v, 3.4)}<span style="font-size:9px;font-weight:700;letter-spacing:.1em;color:var(--dim)">${l}</span></div>`).join('')}</div>
+    <span class="lab">BADGES · ${got} OF 4</span>
+    <div class="row sb">${badges.map(([n, i, col, bg, on]) => `<div class="col" style="align-items:center;gap:8px;width:72px"><span class="badge" style="width:56px;height:56px;background:${on ? bg : '#1f1f1f'};${on ? '' : 'border:1.5px dashed #3a3a3a'}">${ic(on ? i : 'lock', 24, on ? col : '#5a5a5a', 2)}</span><span style="font-size:11px;font-weight:600;color:${on ? MUTE : DIM}">${n}</span></div>`).join('')}</div>
+    <span class="lab">SETTINGS</span>
+    <div class="list">
+      <button class="li" style="width:100%;text-align:left" data-act="notif"><div class="nm"><b>Notifications</b></div><span class="toggle ${S.notif ? 'on' : ''}"><i></i></span></button>
+      <button class="li" style="width:100%;text-align:left" data-act="soundSheet"><div class="nm"><b>Alarm sound</b></div><span class="small">${SOUNDS[S.sound]}</span>${ic('chev', 16, DIM)}</button>
+      <button class="li" style="width:100%;text-align:left" data-act="editProfile"><div class="nm"><b>Edit name & color</b></div>${ic('chev', 16, DIM)}</button>
+      <button class="li" style="width:100%;text-align:left" data-act="askSignout"><div class="nm"><b style="color:${RED}">Sign out</b></div></button>
+    </div>
+  </div>`;
+}
+
+/* ================= Ringing, check, you're up, everyone's up ================= */
+const HEADS = ['RISE AND GRIND!!!', 'UP AND AT ’EM', 'ROLL CALL!', 'TEAM’S WAITING'];
+function vRing() {
+  const c = ui.ctx; if (!c) return vHome();
+  const tl = tally(c.code, c), tot = tl.active.length, upN = tl.up.length, snzN = tl.snz.length, n = 92;
+  const mine = (S.ring[c.code] || {})[c.occ], left = MAX_SNOOZE - num(mine && mine.n);
+  const ringCol = i => { const f = i / n; return f < upN / tot ? GREEN : f < (upN + snzN) / tot ? AMBER : '#494949'; };
+  return `<div class="scr center ringbg" style="gap:12px">
+    <span style="font-size:16px;font-weight:700;letter-spacing:.16em;color:#c8c8c8;margin-top:16px">${HEADS[hash(c.occ) % HEADS.length]}</span>
+    <span style="font-size:16px;font-weight:500;color:#808080">${upN} of ${tot} up</span>
+    <div class="grow" style="min-height:10px"></div>
+    <div style="position:relative;width:340px;height:340px;max-width:88vw;max-height:88vw;display:flex;align-items:center;justify-content:center">${burst(340, 112, n, ringCol, 4, 3)}<div class="blink">${led(hm(c.al.hh, c.al.mm), 8.6)}</div></div>
+    <span style="font-size:13px;font-weight:600;color:#9a9a9a">${esc(c.al.name)}${c.test ? ' · test' : ''}</span>
+    <div class="grow" style="min-height:10px"></div>
+    <div class="swipe" id="swipe" style="width:100%"><i class="fillbar" id="swfill" style="width:0"></i><div class="knob" id="knob">${ic('arrow', 22, '#2a1f0a', 2.6)}</div><span>Swipe — I’m up</span></div>
+    <button class="btn amber" style="height:68px;border-radius:34px;font-size:17px;font-weight:600" data-act="snooze" ${left > 0 ? '' : 'disabled'}>${left > 0 ? `Snooze · ${left} left` : 'No snoozes left'}</button>
+  </div>`;
+}
+function vCheck() {
+  const c = ui.ctx; if (!c) return vHome();
+  const p = Math.min(100, Math.round(ui.power)), n = 56;
+  return `<div class="scr center" style="gap:14px">
+    <div class="row" style="width:100%;justify-content:center"><span class="chip" style="color:var(--mute)">WAKE-UP CHECK</span></div>
+    <div style="height:10px"></div>
+    <h1 class="caps">SHAKE TO WAKE</h1>
+    <p class="lede">Fill the ring to turn off the alarm</p>
+    <div style="height:12px"></div>
+    <div style="position:relative;width:300px;height:300px;display:flex;align-items:center;justify-content:center" id="power">${burst(300, 104, n, i => i < Math.round(n * p / 100) ? GREEN : '#3a3a3a', 2.6, 3.4)}<div style="width:180px;height:180px;border-radius:90px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px">${ic('shake', 60, INK, 1.8)}<div class="row" style="gap:3px;align-items:flex-end">${led(String(p), 3.4, GREEN)}<b style="font-size:14px;color:${GREEN}">%</b></div></div></div>
+    <div class="grow"></div>
+    <span class="small">${ui.motionOk ? 'No motion sensor? Hold the button instead.' : 'Can’t shake? Hold the button instead.'}</span>
+    <button class="btn outline hold ${ui.holding ? 'on' : ''}" id="hold">Hold to charge</button>
+  </div>`;
+}
+function vUp() {
+  const c = ui.upCtx; if (!c) return vHome();
+  const tl = tally(c.code, c), me = tl.up.findIndex(x => x.m.me), mine = (S.ring[c.code] || {})[c.occ] || {};
+  const onTime = mine.at - c.t <= 5 * 60e3, noSnz = !num(mine.n);
+  const pts = [onTime ? '+50 on time' : '', noSnz ? '+20 no snooze' : ''].filter(Boolean).join(' · ') || 'Up is up. Points come with no snooze.';
+  const asleep = tl.asleep.concat(tl.rest);
+  return `<div class="scr" style="gap:16px">
+    <div class="col" style="align-items:center;gap:12px;margin-top:-6px"><h1 class="caps" style="font-size:34px">YOU’RE UP</h1>${led(clockS(mine.at || Date.now()), 3.6, '#bdbdbd', '#2a2a2a')}</div>
+    <div class="row" style="background:#141414;border-radius:34px;padding:16px 20px 16px 26px;gap:22px;margin-top:8px">${led(String(me + 1), 4.4)}<div class="col" style="gap:4px"><b style="font-size:22px;font-weight:700">${ordinal(me + 1)} one up</b><span style="font-size:12px;font-weight:600;color:${GREEN}">${pts}</span></div></div>
+    <span class="lab">UP · ${tl.up.length} OF ${tl.active.length}</span>
+    <div style="margin-top:-8px">${tl.up.map((x, i) => `<div class="lb" style="padding:8px 0"><span class="rk" style="color:${i === 0 ? GREEN : INK}">${i + 1}</span>${i === 0 ? `<span class="av" style="width:36px;height:36px;font-size:12px;background:${GREEN};color:#14200a">${esc(x.m.me ? 'YOU' : initials(x.m.name))}</span>` : `<span class="av" style="width:36px;height:36px;font-size:12px">${esc(x.m.me ? 'YOU' : initials(x.m.name))}</span>`}<b style="flex:1;font-size:14px">${esc(x.m.me ? 'You' : x.m.name)}</b>${led(clock(x.s.at), 3.2, x.m.me ? '#ffffff' : GREEN, null)}</div>`).join('')}</div>
+    ${asleep.length ? `<span class="lab">STILL ASLEEP · ${asleep.length}</span><div style="margin-top:-8px">${asleep.map(x => { const st = x.s.st, pk = ui.poked[c.occ + '|' + x.m.key]; const sub = st === 'rest' ? 'Resting' : st === 'snz' ? 'Snoozing · ' + Math.max(0, MAX_SNOOZE - num(x.s.n)) + ' left' : st === 'missed' ? 'Missed it' : 'Hasn’t moved'; return `<div class="lb" style="padding:8px 0">${av(x.m, 36)}<div class="col" style="gap:2px;flex:1"><b style="font-size:14px">${esc(x.m.name)}</b><small style="font-size:12px;font-weight:500;color:${st === 'snz' ? AMBER : DIM}">${sub}</small></div>${st === 'rest' ? '' : `<button class="pill poke" data-act="poke" data-v="${x.m.key}" ${pk && Date.now() - pk < 15000 ? 'disabled' : ''}>${pk && Date.now() - pk < 15000 ? 'Poked' : 'Poke'}</button>`}</div>`; }).join('')}</div>` : ''}
+    <div class="grow"></div>
+    <button class="btn outline" data-act="home">Back to team</button>
+  </div>`;
+}
+function vAllUp() {
+  const c = ui.upCtx; if (!c) return vHome();
+  const tl = tally(c.code, c), last = tl.up.length ? tl.up[tl.up.length - 1].s.at : Date.now(), team = teamOf(c.code);
+  const mine = (S.ring[c.code] || {})[c.occ] || {}, onTime = mine.at - c.t <= 5 * 60e3, noSnz = !num(mine.n);
+  const total = (onTime ? 50 : 0) + (noSnz ? 20 : 0) + 30, streak = Math.max(1, teamStreak(c.code) + 1);
+  const line = (l, v, dim) => `<div class="row sb"><span style="font-size:14px;font-weight:600;color:${dim ? DIM : MUTE}">${l}</span><b style="font-size:14px;color:${dim ? DIM : INK}">${v}</b></div>`;
+  return `<div class="scr center" style="gap:14px">
+    <div style="position:relative;width:200px;height:200px;display:flex;align-items:center;justify-content:center">${burst(200, 66, 48, () => GREEN, 2, 3)}${led(clock(last), 4.6)}</div>
+    <h1 class="caps">EVERYONE’S UP</h1>
+    <p class="lede" style="font-size:13px">All ${tl.up.length} up by ${clock(last)} ${apm(new Date(last).getHours())}. Nice work${team ? ', ' + esc(team.name.split(' ')[0]) : ''}.</p>
+    <div class="row" style="gap:0">${tl.up.slice(0, 8).map((x, i) => `<span style="margin-left:${i ? -8 : 0}px">${rav(x.m, 'up', 38)}</span>`).join('')}</div>
+    <div class="card col" style="width:100%;gap:10px;padding:16px 18px;text-align:left">
+      ${line('On time', onTime ? '+50' : '+0', !onTime)}${line('No snooze', noSnz ? '+20' : '+0', !noSnz)}${line('Everyone up bonus', '+30')}
+      <i style="height:1px;background:var(--line)"></i>
+      <div class="row sb"><span class="lab" style="color:var(--ink)">TOTAL</span><b style="font-size:20px;font-weight:800;color:${GREEN}">+${total}</b></div>
+    </div>
+    <div class="row" style="width:100%;gap:10px;text-align:left">
+      <div class="card row" style="flex:1;gap:10px;padding:14px">${led(String(streak), 3.4, AMBER)}<div class="col" style="gap:2px"><b style="font-size:13px">Day streak</b><span style="font-size:11px;font-weight:600;color:var(--dim)">Whole team</span></div></div>
+      <div class="card row" style="flex:1;gap:10px;padding:14px"><span class="badge" style="width:32px;height:32px;border-radius:10px;background:#1f2a16">${ic('crown', 18, GREEN, 2)}</span><div class="col" style="gap:2px"><span style="font-size:9px;font-weight:700;letter-spacing:.12em;color:var(--dim)">BADGE</span><b style="font-size:13px">Full team</b></div></div>
+    </div>
+    <div class="grow"></div>
+    <button class="btn white" data-act="home">Done</button>
+  </div>`;
+}
+
+/* ================= Sheets ================= */
+function vSheet() {
+  const s = ui.sheet; if (!s) return '';
+  const team = activeTeam();
+  let body = '';
+  if (s.type === 'rest') {
+    const left = passesLeft(team.code), f = ui.form;
+    body = `<div class="row" style="gap:10px">${ic('ticket', 26, AMBER, 2)}<b style="font-size:24px;font-weight:800">Use a rest pass</b></div>
+      <p class="lede" style="color:var(--mute)">${esc(s.alName)} · ${esc(dateLabel(new Date(s.t)))}, ${clock(s.t)} ${apm(new Date(s.t).getHours())}. ${esc(team.leaderName || 'Your leader')} decides. Your team only sees “Resting”.</p>
+      <div class="row" style="background:var(--card2);border-radius:14px;padding:12px 14px;gap:6px">${[0, 1, 2].map(i => ic('ticket', 20, i < left ? AMBER : '#4a4a4a', 2.2)).join('')}<b style="font-size:13px;margin-left:4px">${left} of ${PASSES} passes left this month</b></div>
+      <span class="lab">REASON</span>
+      <div class="row" style="gap:8px;flex-wrap:wrap">${['Sick', 'Injured', 'Family', 'Other'].map(r => `<button class="pill" style="height:36px;padding:0 16px;border-radius:18px;font-size:13px;${(f.reason || 'Sick') === r ? 'background:var(--amber);color:#2a1f0a' : 'border:1.5px solid #3a3a3a'}" data-act="reason" data-v="${r}">${r}</button>`).join('')}</div>
+      <input class="input sm" style="background:var(--card2)" data-in="note" value="${esc(f.note || '')}" placeholder="Add a note (optional)" maxlength="80">
+      <button class="btn amber" data-act="sendPass">Send to ${esc((team.leaderName || 'leader').split(' ')[0])}</button>
+      <button style="font-size:14px;font-weight:700;color:var(--mute)" data-act="close">Cancel</button>`;
+  } else if (s.type === 'editTeam') {
+    const f = ui.form, nm = f.etname ?? team.name, col = f.etcolor ?? team.color;
+    body = `<b style="font-size:22px;font-weight:800">Edit team</b>
+      <span class="lab">TEAM NAME</span><input class="input" data-in="etname" value="${esc(nm)}" maxlength="30">
+      <span class="lab">TEAM COLOR</span>
+      <div class="sw-row" style="flex-wrap:wrap;gap:10px 0">${TEAMC.map((c, i) => `<button class="sw ${col === i ? 'on' : ''}" data-act="etcolor" data-v="${i}" style="width:25%;justify-content:center"><i style="background:${c}"></i>${col === i ? ic('check', 18, inkOn(c), 3) : ''}</button>`).join('')}</div>
+      <button class="btn white" data-act="saveTeam" ${clean(nm, 30) ? '' : 'disabled'} data-need="etname">Save</button>
+      <button style="font-size:14px;font-weight:700;color:var(--mute)" data-act="close">Cancel</button>`;
+  } else if (s.type === 'sound') {
+    body = `<b style="font-size:22px;font-weight:800">Alarm sound</b><div class="list">${SOUNDS.map((n, i) => `<button class="li" style="width:100%;text-align:left" data-act="pickSound" data-v="${i}"><div class="nm"><b>${n}</b></div>${S.sound === i ? ic('check', 18, GREEN, 3) : ''}</button>`).join('')}</div><button class="btn white" data-act="close">Done</button>`;
+  } else if (s.type === 'confirm') {
+    body = `<b style="font-size:22px;font-weight:800">${esc(s.title)}</b><p class="lede" style="color:var(--mute)">${esc(s.text)}</p><button class="btn red" style="background:${RED}" data-act="${s.act}" data-v="${esc(s.v || '')}">${esc(s.yes)}</button><button style="font-size:14px;font-weight:700;color:var(--mute)" data-act="close">Cancel</button>`;
+  }
+  return `<div class="dim" data-act="close"></div><div class="sheet" role="dialog"><div class="handle"></div>${body}</div>`;
+}
+
+/* ================= Render ================= */
+const $app = document.getElementById('app');
+const VIEWS = { title: vTitle, setup: vSetup, create: vCreate, join: vJoin, home: vHome, alarm: vAlarm, newAlarm: vNewAlarm, invite: vInvite, teams: vTeams, profile: vProfile, ring: vRing, check: vCheck, up: vUp, allup: vAllUp };
+let drag = null;
+function render(force) {
+  if (drag || (ui.typing && !force)) return;
+  const team = activeTeam(), a = acc(team);
+  document.documentElement.style.setProperty('--acc', a); document.documentElement.style.setProperty('--onacc', inkOn(a));
+  let html = (VIEWS[ui.screen] || vHome)() + vSheet();
+  if (ui.toast && Date.now() - ui.toastT < 3200) html += `<div class="toast" role="status">${esc(ui.toast)}</div>`; else ui.toast = '';
+  if (html === ui.last) return;
+  const car = document.getElementById('car'), carL = car ? car.scrollLeft : 0, sh = document.querySelector('.sheet'), shT = sh ? sh.scrollTop : 0;
+  const fid = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.in, sel = fid ? [document.activeElement.selectionStart, document.activeElement.selectionEnd] : null;
+  $app.innerHTML = html; ui.last = html;
+  const nc = document.getElementById('car'); if (nc) nc.scrollLeft = carL;
+  const ns = document.querySelector('.sheet'); if (ns) ns.scrollTop = shT;
+  if (fid) { const el = $app.querySelector(`[data-in="${fid}"]`); if (el) { el.focus({ preventScroll: true }); try { if (sel && el.type !== 'time') el.setSelectionRange(sel[0], sel[1]); } catch (e) {} } }
+}
+
+/* ================= Actions ================= */
+function startShake() {
+  ui.power = 0; ui.holding = false;
+  const D = window.DeviceMotionEvent;
+  if (D && typeof D.requestPermission === 'function') D.requestPermission().then(s => { ui.motionOk = s === 'granted'; }).catch(() => {});
+  else ui.motionOk = !!D;
+}
+let lastMag = null, lastPowerRender = 0;
+window.addEventListener('devicemotion', e => {
+  if (ui.screen !== 'check') return;
+  const a = e.accelerationIncludingGravity || e.acceleration; if (!a) return;
+  const mag = Math.sqrt((a.x || 0) ** 2 + (a.y || 0) ** 2 + (a.z || 0) ** 2);
+  if (lastMag != null) { const d = Math.abs(mag - lastMag); if (d > 2.2) { ui.power += Math.min(4, d * 0.35); ui.motionOk = true; } }
+  lastMag = mag;
+  if (ui.power >= 100) return finishUp();
+  if (Date.now() - lastPowerRender > 90) { lastPowerRender = Date.now(); render(); }
+});
+setInterval(() => { if (ui.screen === 'check' && ui.holding) { ui.power += 2.2; if (ui.power >= 100) finishUp(); else render(); } }, 60);
+function finishUp() {
+  const c = ui.ctx; if (!c) return;
+  const r = (S.ring[c.code] || (S.ring[c.code] = {}));
+  const prev = r[c.occ];
+  r[c.occ] = { st: 'up', at: Date.now(), t: c.t, n: prev ? num(prev.n) : 0 };
+  publishMe(); buzz(60);
+  const tl = tally(c.code, c);
+  if (tl.up[0] && tl.up[0].m.me) S.badges.early = true;
+  const ups = Object.values(r).filter(x => x.st === 'up').length; if (ups >= 7) S.badges.week = true;
+  save();
+  ui.upCtx = c; ui.ctx = null; ui.power = 0; ui.holding = false; ui.hist = []; go('up', { replace: true });
+}
+function completeSwipe() {
+  const c = ui.ctx; if (!c) return;
+  if (c.al.check === 'shake') { startShake(); go('check', { replace: true }); }
+  else finishUp();
+}
+function triggerTest(alarmId) {
+  const team = activeTeam(); if (!team) return;
+  const t = Date.now() + 8000, occ = (alarmId || 'test') + '@test' + t;
+  const x = { t, occ, alarmId: alarmId || 'test', by: S.key };
+  R.tests[team.code] = x; const list = S.tests[team.code] || (S.tests[team.code] = []); list.push({ occ, t, alarmId: x.alarmId }); save();
+  pub(`${NS}/x/${team.code}`, x);
+  buzz(40); toast('Test alarm rings for the whole team in 8 seconds');
+}
+const ACT = {
+  back, home: () => { ui.allSeen[ui.upCtx && ui.upCtx.occ] = true; home(); }, close: () => { ui.sheet = null; render(true); },
+  startCreate: () => { ui.intent = 'create'; ui.form = {}; S.onboarded ? go('create') : go('setup'); },
+  startJoin: () => { ui.intent = 'join'; ui.codeErr = ''; S.onboarded ? go('join') : go('setup'); },
+  pcolor: v => { ui.form.color = +v; render(true); },
+  setupNext: () => { const name = clean(ui.form.name ?? S.name, 24); if (!name) return; S.name = name; S.color = ui.form.color ?? S.color; save();
+    if (ui.editProfile) { ui.editProfile = false; publishMe(); back(); toast('Profile saved'); return; }
+    go(ui.intent === 'join' || JOIN ? 'join' : 'create'); },
+  tcolor: v => { ui.form.tcolor = +v; render(true); },
+  createTeam: () => {
+    const name = clean(ui.form.tname, 30); if (!name) return;
+    let code = makeCode(); while (S.own[code]) code = makeCode();
+    const t = { code, name, color: ui.form.tcolor ?? 0, leaderKey: S.key, leaderName: S.name, alarms: [], removed: [], passes: {}, created: Date.now(), ts: Date.now() };
+    S.own[code] = t; S.teams.push({ code, at: Date.now() }); S.active = code; S.onboarded = true; save();
+    watch(code); publishTeam(code); publishMe(); ui.form = {}; home(); toast(name + ' is ready. Set your first alarm.');
+  },
+  joinTeam: async () => {
+    const code = ui.code; if (code.length !== 6) return;
+    if (isMember(code)) { S.active = code; save(); home(); return; }
+    ui.looking = true; ui.codeErr = ''; render(true);
+    const t = await lookup(code); ui.looking = false;
+    if (!t) { ui.codeErr = 'No team with that code. Check it and try again.'; render(true); return; }
+    S.teams.push({ code, at: Date.now() }); S.active = code; S.onboarded = true; S.cache[code] = t; save(); watch(code); publishMe();
+    ui.code = ''; if (JOIN) history.replaceState(null, '', location.pathname);
+    home(); toast('You joined ' + t.name);
+  },
+  teams: () => { ui.expand = false; go('teams'); }, profile: () => go('profile'), invite: () => go('invite'),
+  tab: v => { ui.tab = +v; render(true); },
+  openAlarm: v => { ui.alarmId = v; go('alarm'); },
+  newAlarm: () => { const d = new Date(); ui.draft = { id: null, hh: 6, mm: 0, days: [0, 1, 1, 1, 1, 1, 0], check: 'swipe', name: '', place: '' }; go('newAlarm'); },
+  editAlarm: v => { const al = (activeTeam().alarms || []).find(a => a.id === v); if (!al) return; ui.draft = { ...al, days: (al.days || [0, 0, 0, 0, 0, 0, 0]).slice() }; go('newAlarm'); },
+  ampm: v => { const d = ui.draft; if (v === 'am' && d.hh >= 12) d.hh -= 12; if (v === 'pm' && d.hh < 12) d.hh += 12; render(true); },
+  day: v => { ui.draft.days[+v] = ui.draft.days[+v] ? 0 : 1; render(true); },
+  check: v => { ui.draft.check = v; render(true); },
+  saveAlarm: () => {
+    const team = activeTeam(), t = S.own[team.code], d = ui.draft; if (!t || !clean(d.name, 30)) return;
+    const al = { id: d.id || 'a' + uid(), name: clean(d.name, 30), place: clean(d.place, 30), hh: d.hh, mm: d.mm, days: d.days.slice(), check: d.check, created: d.created || Date.now() };
+    if (!al.days.some(Boolean)) { const now = new Date(), x = new Date(); x.setHours(al.hh, al.mm, 0, 0); if (x.getTime() <= now.getTime()) x.setDate(x.getDate() + 1); al.date = dkey(x); }
+    t.alarms = (t.alarms || []).filter(a => a.id !== al.id).concat(al); publishTeam(team.code);
+    const wasNew = !d.id; ui.draft = null; home(); toast(wasNew ? 'Alarm set for the team' : 'Alarm updated');
+  },
+  askDelete: v => { ui.sheet = { type: 'confirm', title: 'Delete this alarm?', text: 'It comes off everyone’s phone.', yes: 'Delete alarm', act: 'delAlarm', v }; render(true); },
+  delAlarm: v => { const team = activeTeam(), t = S.own[team.code]; if (!t) return; t.alarms = (t.alarms || []).filter(a => a.id !== v); publishTeam(team.code); home(); toast('Alarm deleted'); },
+  remind: v => {
+    const team = activeTeam(), al = (team.alarms || []).find(a => a.id === v), o = al && nextOcc(team.code, al); if (!o) return;
+    const text = `${team.leaderName || 'Your leader'}: ${al.name} is ${dateLabel(new Date(o.t)).split(',')[0].toLowerCase()} at ${hm(al.hh, al.mm)} ${apm(al.hh)}. Be there.`;
+    members(team.code).filter(m => m.real && !m.me).forEach(m => pub(`${NS}/p/${team.code}/${m.key}`, { kind: 'remind', from: S.key, name: S.name, text }, false));
+    toast('Reminder sent to the team');
+  },
+  restSheet: () => { const team = activeTeam(), al = (team.alarms || []).find(a => a.id === ui.alarmId), o = al && nextOcc(team.code, al); if (!o) return; ui.form.reason = 'Sick'; ui.form.note = ''; ui.sheet = { type: 'rest', occ: o.occ, t: o.t, alName: al.name }; render(true); },
+  reason: v => { ui.form.reason = v; render(true); },
+  sendPass: () => { const team = activeTeam(), s = ui.sheet; const p = S.pass[team.code] || (S.pass[team.code] = {}); p[s.occ] = { reason: ui.form.reason || 'Sick', note: clean(ui.form.note, 80), at: Date.now() };
+    if (isLeader(team.code)) { const t = S.own[team.code]; (t.passes[s.occ] = t.passes[s.occ] || {})[S.key] = 'ok'; publishTeam(team.code); }
+    publishMe(); ui.sheet = null; render(true); toast('Rest pass sent'); },
+  pass: v => { const [key, occ, d] = v.split('|'), team = activeTeam(), t = S.own[team.code]; if (!t) return; t.passes = t.passes || {}; (t.passes[occ] = t.passes[occ] || {})[key] = d; publishTeam(team.code); toast(d === 'ok' ? 'Rest pass approved' : 'Rest pass declined'); },
+  editTeam: () => { ui.form.etname = undefined; ui.form.etcolor = undefined; ui.sheet = { type: 'editTeam' }; render(true); },
+  etcolor: v => { ui.form.etcolor = +v; render(true); },
+  saveTeam: () => { const team = activeTeam(), t = S.own[team.code]; if (!t) return; t.name = clean(ui.form.etname ?? t.name, 30) || t.name; t.color = ui.form.etcolor ?? t.color; publishTeam(team.code); ui.sheet = null; render(true); toast('Team updated'); },
+  askRemove: v => { const m = members(activeTeam().code).find(x => x.key === v); ui.sheet = { type: 'confirm', title: 'Remove ' + (m ? m.name : 'them') + '?', text: 'They’ll stop getting this team’s alarms. You can invite them back with the code.', yes: 'Remove', act: 'remove', v }; render(true); },
+  remove: v => { const team = activeTeam(), t = S.own[team.code]; if (!t) return; t.removed = Array.from(new Set((t.removed || []).concat(v))); publishTeam(team.code); ui.sheet = null; render(true); toast('Removed from the team'); },
+  askLeave: () => { ui.sheet = { type: 'confirm', title: 'Leave ' + activeTeam().name + '?', text: 'You’ll stop getting its alarms. Rejoin any time with the code.', yes: 'Leave team', act: 'leave' }; render(true); },
+  leave: () => { const code = activeTeam().code; pub(`${NS}/m/${code}/${S.key}`, null); dropTeam(code); home(); toast('You left the team'); },
+  expand: () => { ui.expand = !ui.expand; render(true); },
+  switch: v => { S.active = v; save(); home(); },
+  copyCode: () => { const c = activeTeam().code; try { navigator.clipboard.writeText(c); } catch (e) {} toast('Code copied'); },
+  shareInvite: () => { const t = activeTeam(), url = inviteUrl(t.code); if (navigator.share) navigator.share({ title: 'Roll Call', text: 'Join ' + t.name + ' on Roll Call. Code ' + t.code, url }).catch(() => {}); else { try { navigator.clipboard.writeText(url); } catch (e) {} toast('Invite link copied'); } },
+  notif: () => { S.notif = !S.notif; save(); if (S.notif && 'Notification' in window && Notification.permission === 'default') try { Notification.requestPermission(); } catch (e) {} render(true); },
+  soundSheet: () => { ui.sheet = { type: 'sound' }; render(true); },
+  pickSound: v => { S.sound = +v; save(); unlock(); play(SOUNDS[S.sound]); render(true); },
+  editProfile: () => { ui.editProfile = true; ui.form = {}; go('setup'); },
+  askSignout: () => { ui.sheet = { type: 'confirm', title: 'Sign out?', text: 'This clears Roll Call from this phone. Teams you lead stop updating.', yes: 'Sign out', act: 'signout' }; render(true); },
+  signout: () => { for (const m of S.teams) pub(`${NS}/m/${m.code}/${S.key}`, null); ls.del(STORE); setTimeout(() => location.replace(location.pathname), 400); },
+  snooze: () => {
+    const c = ui.ctx; if (!c) return; const r = (S.ring[c.code] || (S.ring[c.code] = {})), prev = r[c.occ], n = (prev ? num(prev.n) : 0) + 1; if (n > MAX_SNOOZE) return;
+    r[c.occ] = { st: 'snz', until: Date.now() + (c.test ? TEST_SNOOZE : SNOOZE_MS), n, t: c.t }; publishMe(); ui.ctx = null; home();
+  },
+  poke: v => {
+    const c = ui.upCtx; if (!c) return; ui.poked[c.occ + '|' + v] = Date.now();
+    const m = members(c.code).find(x => x.key === v);
+    if (m && m.real) pub(`${NS}/p/${c.code}/${v}`, { kind: 'poke', from: S.key, name: S.name }, false);
+    render(true);
+  }
+};
+$app.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
+  if (e.target.closest('[data-hold]') && ui.held) { ui.held = false; return; }
+  const f = ACT[el.dataset.act]; if (f) { e.preventDefault(); f(el.dataset.v); }
+});
+$app.addEventListener('input', e => {
+  const k = e.target.dataset.in; if (!k) return;
+  const v = e.target.value;
+  if (k === 'code') { ui.code = v.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6); e.target.value = ui.code; ui.codeErr = ''; ui.typing = false; render(true); return; }
+  if (k === 'time') { const [h, m] = v.split(':').map(Number); if (isFinite(h) && isFinite(m)) { ui.draft.hh = h; ui.draft.mm = m; } ui.typing = false; render(true); return; }
+  if (k === 'aname') ui.draft.name = v; else if (k === 'aplace') ui.draft.place = v; else ui.form[k] = v;
+  const need = $app.querySelector(`[data-need="${k}"]`); if (need) need.disabled = !clean(v, 30);
+});
+$app.addEventListener('focusin', e => { if (e.target.dataset && e.target.dataset.in && e.target.dataset.in !== 'time') ui.typing = true; });
+$app.addEventListener('focusout', () => { ui.typing = false; setTimeout(() => render(true), 0); });
+$app.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset && e.target.dataset.in) { e.target.blur(); if (e.target.dataset.in === 'code') ACT.joinTeam(); } });
+$app.addEventListener('scroll', e => {
+  if (e.target.id !== 'car') return; const car = e.target, i = Math.round(car.scrollLeft / car.clientWidth);
+  if (i !== ui.carIdx) { ui.carIdx = i; const dots = document.querySelectorAll('#cardots i'); dots.forEach((d, j) => d.classList.toggle('on', j === i)); ui.last = ''; }
+}, true);
+// Swipe slider, hold to charge, long-press for a test ring
+let holdT = null;
+$app.addEventListener('pointerdown', e => {
+  const knob = e.target.closest('#knob');
+  if (knob) { const sw = document.getElementById('swipe'); drag = { x0: e.clientX, max: sw.clientWidth - 68, knob, fill: document.getElementById('swfill'), dx: 0 }; knob.setPointerCapture(e.pointerId); return; }
+  if (e.target.closest('#hold')) { ui.holding = true; e.target.closest('#hold').classList.add('on'); return; }
+  const h = e.target.closest('[data-hold="test"]');
+  if (h) { const id = h.dataset.v; holdT = setTimeout(() => { ui.held = true; triggerTest(id); }, 900); }
+});
+$app.addEventListener('pointermove', e => {
+  if (!drag) return; drag.dx = Math.max(0, Math.min(drag.max, e.clientX - drag.x0));
+  drag.knob.style.transform = `translateX(${drag.dx}px)`; drag.fill.style.width = (drag.dx + 68) + 'px';
+});
+const endPointer = () => {
+  clearTimeout(holdT);
+  if (ui.holding) { ui.holding = false; const h = document.getElementById('hold'); if (h) h.classList.remove('on'); }
+  if (!drag) return; const d = drag; drag = null;
+  if (d.dx >= d.max * 0.9) { d.knob.style.transform = `translateX(${d.max}px)`; ui.last = ''; completeSwipe(); }
+  else { d.knob.style.transition = 'transform .25s'; d.knob.style.transform = 'translateX(0)'; d.fill.style.width = '0'; ui.last = ''; }
+};
+$app.addEventListener('pointerup', endPointer); $app.addEventListener('pointercancel', endPointer);
+$app.addEventListener('contextmenu', e => { if (e.target.closest('[data-hold]') || e.target.closest('#hold')) e.preventDefault(); });
+
+/* ================= Tick ================= */
+function tick() {
+  if (!S.onboarded) return;
+  const r = ringingNow();
+  if (r && !['ring', 'check'].includes(ui.screen)) { ui.ctx = r; ui.sheet = null; ui.hist = []; ui.screen = 'ring'; window.scrollTo(0, 0); notify('Roll Call', r.al.name + ' — time to get up'); }
+  if (r && ['ring', 'check'].includes(ui.screen)) { ui.ctx = r; if (Date.now() - lastBeep > 2200) { lastBeep = Date.now(); play(SOUNDS[S.sound]); buzz([300, 120, 300]); } }
+  if (!r && ['ring', 'check'].includes(ui.screen) && !drag) { ui.ctx = null; home(); }
+  if (ui.screen === 'up' && ui.upCtx && !ui.allSeen[ui.upCtx.occ]) { const tl = tally(ui.upCtx.code, ui.upCtx); if (tl.active.length && tl.up.length === tl.active.length) { ui.allSeen[ui.upCtx.occ] = true; S.badges.full = true; save(); go('allup', { replace: true }); buzz([80, 60, 80]); } }
+}
+setInterval(() => { tick(); render(); }, 500);
+tick(); render(true);
+})();
+</script>
+</body>
+</html>
